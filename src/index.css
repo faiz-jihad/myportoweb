@@ -1,0 +1,375 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   JORGE RIERA FLORES STUDIO DESIGN SYSTEM
+   Obsidian #121212 minimalism, ultra-tight uppercase display,
+   hand-drawn SVG stroke notes, cursor-tracking eyes & Bento case cards
+   ===================================================================== */
+
+:root {
+  --bg: #121212;
+  --surface: #1A1A1A;
+  --surface-2: #222222;
+  --ink: #FFFFFF;
+  --ink-2: rgba(255, 255, 255, 0.78);
+  --muted: rgba(255, 255, 255, 0.56);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-2: rgba(255, 255, 255, 0.24);
+
+  --font-display: "Anton", "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-note: "Caveat", cursive;
+
+  --jr-display-size: clamp(2.85rem, 6.2vw, 5.4rem);
+  --ease-jr: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sharp: cubic-bezier(0.77, 0, 0.18, 1);
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --max: 1240px;
+}
+
+/* Optional subtle Light Studio mode toggled from top nav */
+html[data-shift="day"] {
+  --bg: #F4F3EF;
+  --surface: #EAE8E1;
+  --surface-2: #E0DDD4;
+  --ink: #121212;
+  --ink-2: rgba(18, 18, 18, 0.8);
+  --muted: rgba(18, 18, 18, 0.56);
+  --line: rgba(18, 18, 18, 0.12);
+  --line-2: rgba(18, 18, 18, 0.24);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.35s var(--ease-jr), color 0.35s var(--ease-jr);
+}
+
+/* Subtle obsidian grain texture */
+.studio-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 99px;
+}
+html[data-shift="day"] ::-webkit-scrollbar-thumb {
+  background: rgba(18, 18, 18, 0.22);
+}
+
+/* Accessibility focus matching Jorge's dashed outline */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Exact Jorge Riera Display Typography */
+.jr-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--jr-display-size);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.jr-note {
+  font-family: var(--font-note);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+
+/* Exact Jorge Primary White Action Button (`.jr-see-more`) */
+.jr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--bg);
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 0 24px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-jr);
+}
+
+.jr-btn:hover {
+  opacity: 0.82;
+}
+
+.jr-btn:active {
+  transform: scale(0.97);
+}
+
+.jr-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-2);
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 0 20px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-jr);
+}
+
+.jr-btn-ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--ink);
+}
+
+.jr-btn-ghost:active {
+  transform: scale(0.97);
+}
+
+/* Exact Keyframes from jorgerieraflores.com */
+@keyframes jr-note-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes jr-case-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(16% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes jr-eq {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 14px;
+  }
+}
+
+@keyframes jr-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jr-draw-path {
+  path-length: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: jr-note-draw 0.9s var(--ease-jr) forwards;
+}
+
+.jr-case-reveal {
+  animation: jr-case-reveal 0.6s var(--ease-sharp) both;
+}
+
+/* Bento Card Base */
+.jr-bento-tile {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.35s var(--ease-jr);
+}
+
+html[data-shift="day"] .jr-bento-tile {
+  border-color: rgba(18, 18, 18, 0.1);
+}
+
+/* Auto-invert white brand SVGs when Light Studio mode is active */
+html[data-shift="day"] img[src$="/google.svg"],
+html[data-shift="day"] img[src$="/meta.svg"],
+html[data-shift="day"] img[src$="/fastapi.svg"],
+html[data-shift="day"] img[src$="/laravel.svg"],
+html[data-shift="day"] img[src$="/flutter.svg"],
+html[data-shift="day"] img.jr-tech-svg {
+  filter: invert(1);
+}
+
+.jr-bento-tile:hover {
+  border-color: var(--line-2);
+}
+
+/* Studio Compatibility Helpers for Admin/Subpages */
+.on-ink,
+.on-paper,
+.on-wall {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.btn-noir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--bg);
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 0 22px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-jr);
+}
+.btn-noir:hover {
+  opacity: 0.82;
+}
+.btn-noir:active {
+  transform: scale(0.97);
+}
+.btn-noir.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+}
+.btn-noir.ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--ink);
+  opacity: 1;
+}
+.btn-noir.lg {
+  min-height: 48px;
+  padding: 0 26px;
+  font-size: 15px;
+}
+
+.link-noir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line-2);
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.link-noir:hover {
+  opacity: 0.72;
+  border-color: var(--ink);
+}
+
+.mid-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.big-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 6.4vw, 5.8rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
