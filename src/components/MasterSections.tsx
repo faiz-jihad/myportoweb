@@ -1,12 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Copy,
-  ExternalLink,
   Github,
   Instagram,
   Linkedin,
@@ -15,10 +9,11 @@ import {
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { OWNER } from '../data/projects';
+import { TRANSLATIONS } from '../data/translations';
 import { Marquee } from './Marquee';
 import { TrackingEyes } from './StudioHero';
-import { AddToLinkedInButton } from './AddToLinkedInButton';
 import { DecodeText, ScrollRevealText } from './KineticText';
+import PassageGallery from './PassageGallery/PassageGallery';
 
 /* =====================================================================
    SECTION 04 — CLIENTS (Exact Screenshot 1 + Theme-Aware + Zero Orphan Wrap)
@@ -51,7 +46,8 @@ const OFFICIAL_CLIENT_LOGOS: {
 
 export const ClientsSection: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
-  const { prefersReducedMotion, shift } = usePortfolio();
+  const { prefersReducedMotion, shift, lang } = usePortfolio();
+  const c = TRANSLATIONS[lang].clients;
   const isDay = shift === 'day';
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -90,10 +86,10 @@ export const ClientsSection: React.FC = () => {
           className="jr-display !text-[clamp(2.8rem,6.4vw,5rem)] !leading-[0.86] mb-16 sm:mb-20"
         >
           <span className="block">
-            <DecodeText text="Some of my" durationMs={620} />
+            <DecodeText key={`c1-${lang}`} text={c.heading1} durationMs={620} />
           </span>
           <span className="block">
-            <DecodeText text="Clients." durationMs={720} delayMs={120} />
+            <DecodeText key={`c2-${lang}`} text={c.heading2} durationMs={720} delayMs={120} />
           </span>
         </motion.h2>
 
@@ -154,17 +150,9 @@ export const ClientsSection: React.FC = () => {
 /* =====================================================================
    SECTION 05 — SERVICES (Exact Screenshot 2 + Counter-Slide & Line Draw!)
    ===================================================================== */
-const SERVICES_LIST = [
-  { title: 'BACKEND & API ARCHITECTURE', quip: 'When "just make an endpoint" turns into scale.' },
-  { title: 'AI WORKFLOWS & RAG', quip: 'When repetitive work starts stealing engineering time.' },
-  { title: 'FULL-STACK WEB SYSTEMS', quip: 'When templates stop fooling real users.' },
-  { title: 'GRAPHIC SYSTEMS & BRANDING', quip: 'When "we need a logo" turns into an identity crisis.' },
-  { title: 'MOBILE & REALTIME APPS', quip: 'When everything needs to sync before you blink.' },
-  { title: 'DOCKER & CLOUD DEPLOYMENT', quip: 'When "it works on my laptop" stops being funny.' },
-];
-
 export const ServicesSection: React.FC = () => {
-  const { prefersReducedMotion } = usePortfolio();
+  const { prefersReducedMotion, lang } = usePortfolio();
+  const s = TRANSLATIONS[lang].services;
 
   return (
     <section id="jr-services" className="py-24 sm:py-32 overflow-hidden">
@@ -178,9 +166,9 @@ export const ServicesSection: React.FC = () => {
             className="hidden sm:flex flex-col items-end absolute -top-11 right-[20%] text-[var(--ink-2)] pointer-events-none"
           >
             <span className="jr-note text-[18px] uppercase leading-[0.95] text-center">
-              ONLY IF YOU REALLY
+              {s.note1}
               <br />
-              WANT TO KNOW
+              {s.note2}
             </span>
             <svg width="42" height="44" viewBox="0 0 42 44" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
               <path d="M26 2 Q34 22 6 38" className="jr-draw-path" />
@@ -195,14 +183,14 @@ export const ServicesSection: React.FC = () => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="jr-display !text-[clamp(2.6rem,6vw,5.2rem)] !leading-[0.86]"
           >
-            <span className="block">Things I Keep</span>
-            <span className="block">Getting Hired For.</span>
+            <span className="block">{s.heading1}</span>
+            <span className="block">{s.heading2}</span>
           </motion.h2>
         </div>
 
         {/* Counter-Sliding Rows with Animated Hairline Border Draw */}
         <div>
-          {SERVICES_LIST.map((srv, idx) => (
+          {s.items.map((srv, idx) => (
             <div key={srv.title} className="relative overflow-hidden">
               <article className="group py-6 sm:py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-8 cursor-default transition-all duration-300 hover:px-2">
                 <motion.h3
@@ -245,7 +233,8 @@ export const ServicesSection: React.FC = () => {
    ===================================================================== */
 export const AboutSection: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
-  const { prefersReducedMotion } = usePortfolio();
+  const { prefersReducedMotion, lang } = usePortfolio();
+  const a = TRANSLATIONS[lang].about;
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
@@ -284,12 +273,13 @@ export const AboutSection: React.FC = () => {
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="jr-note text-2xl text-[var(--muted)]">the short version</span>
-            <h2 className="jr-display !text-[clamp(2.8rem,5.8vw,5.2rem)] mt-1">Who am I?</h2>
+            <span className="jr-note text-2xl text-[var(--muted)]">{a.eyebrow}</span>
+            <h2 className="jr-display !text-[clamp(2.8rem,5.8vw,5.2rem)] mt-1">{a.heading}</h2>
           </motion.div>
 
           <ScrollRevealText
-            text={`I'm ${OWNER.fullName} — an Informatics Engineering student at Politeknik Negeri Indramayu obsessed with clean backend services, applied AI, and shipping software that actually works in production.`}
+            key={`ab-${lang}`}
+            text={a.lead}
             className="text-xl sm:text-2xl text-[var(--ink)] leading-[1.45] font-semibold tracking-[-0.015em] max-w-[46ch]"
           />
 
@@ -300,11 +290,13 @@ export const AboutSection: React.FC = () => {
             transition={{ duration: 0.72, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="text-[15px] text-[var(--ink-2)] leading-relaxed max-w-[54ch]"
           >
-            I interned as a Backend Developer at <strong className="text-[var(--ink)]">IT Solution Yogyakarta</strong>{' '}
-            building FastAPI REST services, databases, and Docker environments. On campus, I serve
-            as <strong className="text-[var(--ink)]">Google Student Ambassador 2026</strong> and GDG
-            Polindra member. Previously Head of Media Branding at{' '}
-            <strong className="text-[var(--ink)]">Forum OSIS Jawa Barat</strong>.
+            {a.bodyStart}
+            <strong className="text-[var(--ink)]">IT Solution Yogyakarta</strong>
+            {a.bodyMid1}
+            <strong className="text-[var(--ink)]">Google Student Ambassador 2026</strong>
+            {a.bodyMid2}
+            <strong className="text-[var(--ink)]">Forum OSIS Jawa Barat</strong>
+            {a.bodyEnd}
           </motion.p>
         </div>
       </div>
@@ -313,10 +305,8 @@ export const AboutSection: React.FC = () => {
 };
 
 /* =====================================================================
-   CERTIFICATES & LICENSES (LinkedIn Synced + Staggered Reveal)
+   CERTIFICATES & LICENSES (PassageGallery Perspective Corridor)
    ===================================================================== */
-const LINKEDIN_CERTS_URL = `${OWNER.linkedin}details/certifications/`;
-
 interface RealCertificate {
   name: string;
   organizationName: string;
@@ -328,6 +318,7 @@ interface RealCertificate {
   expirationMonth?: number;
   certId?: string;
   verifyUrl: string;
+  image: string;
   logo?: string;
   monogram?: string;
   isWhiteSvg?: boolean;
@@ -345,6 +336,7 @@ const VERIFIED_CERTIFICATES: RealCertificate[] = [
     certId: '10.Stf/GL.06/BGV/2026',
     verifyUrl:
       'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/overlay/Certifications/651723527/treasury/?profileId=ACoAAFF5r6oBq86yVLGHQBl9e-UBlyaarctB3WU',
+    image: '/certs/cert-01-magma.jpg',
     monogram: 'ESDM',
     note: 'Team IMAS (Politeknik Negeri Indramayu) using MAGMA Indonesia API for volcanic & geological innovation.',
   },
@@ -356,6 +348,7 @@ const VERIFIED_CERTIFICATES: RealCertificate[] = [
     issueYear: 2026,
     verifyUrl:
       'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/overlay/Certifications/340193428/treasury/?profileId=ACoAAFF5r6oBq86yVLGHQBl9e-UBlyaarctB3WU',
+    image: '/certs/cert-02-it-solution.jpg',
     logo: '/logos/laravel.svg',
     isWhiteSvg: true,
     note: 'Contributed to SIMPAD, Casablanca Lilrijal, Tobacco Factory ERP & Rute Kita (React.js, Laravel, REST API).',
@@ -368,6 +361,7 @@ const VERIFIED_CERTIFICATES: RealCertificate[] = [
     issueYear: 2026,
     verifyUrl:
       'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/overlay/Certifications/1673366263/treasury/?profileId=ACoAAFF5r6oBq86yVLGHQBl9e-UBlyaarctB3WU',
+    image: '/certs/cert-03-kmipn.jpg',
     logo: '/logos/polindra.png',
     note: '2nd Place Poster Category & Team FANTASTIC Leader/Developer representing Politeknik Negeri Indramayu.',
   },
@@ -379,6 +373,7 @@ const VERIFIED_CERTIFICATES: RealCertificate[] = [
     issueYear: 2026,
     verifyUrl:
       'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/overlay/Certifications/1939390090/treasury/?profileId=ACoAAFF5r6oBq86yVLGHQBl9e-UBlyaarctB3WU',
+    image: '/certs/cert-04-gsa.jpg',
     logo: '/logos/google.svg',
     isWhiteSvg: true,
     note: 'Graduate from Google Student Ambassador Indonesia — skills: Google Gemini & developer advocacy.',
@@ -395,6 +390,7 @@ const VERIFIED_CERTIFICATES: RealCertificate[] = [
     certId: 'ALM-COURSE_4058927',
     verifyUrl:
       'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/overlay/Certifications/1399563315/treasury/?profileId=ACoAAFF5r6oBq86yVLGHQBl9e-UBlyaarctB3WU',
+    image: '/certs/cert-05-ibm-ethics.jpg',
     monogram: 'IBM',
     note: 'IBM SkillsBuild completion certificate covering responsible & ethical artificial intelligence.',
   },
@@ -410,6 +406,7 @@ const VERIFIED_CERTIFICATES: RealCertificate[] = [
     certId: 'ALM-COURSE_4058859',
     verifyUrl:
       'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/overlay/Certifications/1396501825/treasury/?profileId=ACoAAFF5r6oBq86yVLGHQBl9e-UBlyaarctB3WU',
+    image: '/certs/cert-06-ibm-genai.jpg',
     monogram: 'IBM',
     note: 'IBM SkillsBuild completion certificate in Generative AI foundations & real-world workflows.',
   },
@@ -425,6 +422,7 @@ const VERIFIED_CERTIFICATES: RealCertificate[] = [
     certId: 'CPRAI-CR/2026/IV/2251',
     verifyUrl:
       'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/overlay/Certifications/1395371187/treasury/?profileId=ACoAAFF5r6oBq86yVLGHQBl9e-UBlyaarctB3WU',
+    image: '/certs/cert-07-codepolitan.jpg',
     monogram: 'CP',
     note: 'Applied generative AI fundamentals for software & AI engineers.',
   },
@@ -436,6 +434,7 @@ const VERIFIED_CERTIFICATES: RealCertificate[] = [
     issueYear: 2026,
     verifyUrl:
       'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/overlay/Certifications/1748825821/treasury/?profileId=ACoAAFF5r6oBq86yVLGHQBl9e-UBlyaarctB3WU',
+    image: '/certs/cert-08-ugm.jpg',
     logo: '/logos/ugm.svg',
     note: '11th in standings — AI Engineering & Python development at JOINTS UGM Hackathon.',
   },
@@ -450,6 +449,7 @@ const VERIFIED_CERTIFICATES: RealCertificate[] = [
     expirationMonth: 12,
     verifyUrl:
       'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/overlay/Certifications/1578206121/treasury/?profileId=ACoAAFF5r6oBq86yVLGHQBl9e-UBlyaarctB3WU',
+    image: '/certs/cert-09-psdmbp.jpg',
     monogram: 'ESDM',
     note: 'Precision geological data as the foundation for downstreaming & national energy transition.',
   },
@@ -464,376 +464,43 @@ const VERIFIED_CERTIFICATES: RealCertificate[] = [
     expirationMonth: 4,
     verifyUrl:
       'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/overlay/Certifications/1839107532/treasury/?profileId=ACoAAFF5r6oBq86yVLGHQBl9e-UBlyaarctB3WU',
+    image: '/certs/cert-10-hafiz.jpg',
     logo: '/logos/al-hikmah.png',
     note: 'Tahfidz Al-Qur’an certification (15 Juz) at Al-Hikmah Cirebon.',
   },
 ];
 
 export const CertificatesSection: React.FC = () => {
-  const { prefersReducedMotion } = usePortfolio();
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [previewCert, setPreviewCert] = useState<RealCertificate | null>(null);
-  const [copiedId, setCopiedId] = useState(false);
+  const { shift, lang } = usePortfolio();
+  const isDay = shift === 'day';
 
-  const getStep = () => {
-    const el = trackRef.current;
-    if (!el) return 380;
-    const card = el.querySelector<HTMLElement>('[data-cert-slide]');
-    return card ? card.offsetWidth + 16 : 380;
-  };
-
-  const scrollToIndex = (index: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const clamped = Math.max(0, Math.min(VERIFIED_CERTIFICATES.length - 1, index));
-    el.scrollTo({
-      left: clamped * getStep(),
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    });
-    setActiveIdx(clamped);
-  };
-
-  const slideBy = (dir: -1 | 1) => {
-    scrollToIndex(activeIdx + dir);
-  };
-
-  const handleScroll = () => {
-    const el = trackRef.current;
-    if (!el) return;
-    const idx = Math.round(el.scrollLeft / Math.max(1, getStep()));
-    setActiveIdx(Math.max(0, Math.min(VERIFIED_CERTIFICATES.length - 1, idx)));
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      slideBy(1);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      slideBy(-1);
-    }
-  };
-
-  const copyCredentialId = async (id: string) => {
-    try {
-      await navigator.clipboard.writeText(id);
-      setCopiedId(true);
-      window.setTimeout(() => setCopiedId(false), 1800);
-    } catch {
-      setCopiedId(false);
-    }
-  };
+  const galleryItems = VERIFIED_CERTIFICATES.map((cert) => ({
+    title: cert.name,
+    src: cert.image,
+    alt: `${cert.name} — ${cert.organizationName} (${cert.dateLabel})`,
+  }));
 
   return (
     <section
       id="jr-certificates"
-      className="py-24 sm:py-32 bg-[#F6F4F0] text-[#141413] border-y border-[#E2DDD4] overflow-hidden"
+      className={`py-20 sm:py-28 border-y border-[var(--line)] overflow-hidden transition-colors ${
+        isDay ? 'bg-[#F0F0EF] text-[#101011]' : 'bg-[#0B0B0C] text-[#F4F4F5]'
+      }`}
     >
-      <div className="wrap !max-w-[1220px]">
-        {/* Header Row */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <motion.div
-            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 28 }}
-            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="font-serif italic text-[14px] sm:text-[15px] text-[#6B665E] block mb-1.5 tracking-[0.01em]">
-              verified credentials · swipe or use arrows
-            </span>
-            <h2 className="jr-display !text-[clamp(2.5rem,5.2vw,4.5rem)] !leading-[0.86] text-[#141413]">
-              <DecodeText text="Licenses & Certificates." durationMs={820} />
-            </h2>
-          </motion.div>
-
-          <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
-            <button
-              type="button"
-              onClick={() => slideBy(-1)}
-              disabled={activeIdx === 0}
-              aria-label="Previous certificate"
-              className="w-11 h-11 rounded-xl border border-[#D8D2C8] bg-[#EFECE6] text-[#141413] grid place-items-center cursor-pointer transition-colors hover:bg-[#141413] hover:text-[#F6F4F0] hover:border-[#141413] disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-[#EFECE6] disabled:hover:text-[#141413] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => slideBy(1)}
-              disabled={activeIdx >= VERIFIED_CERTIFICATES.length - 1}
-              aria-label="Next certificate"
-              className="w-11 h-11 rounded-xl border border-[#D8D2C8] bg-[#EFECE6] text-[#141413] grid place-items-center cursor-pointer transition-colors hover:bg-[#141413] hover:text-[#F6F4F0] hover:border-[#141413] disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-[#EFECE6] disabled:hover:text-[#141413] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
-            >
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <a
-              href={LINKEDIN_CERTS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View all LinkedIn licenses and certificates (opens in a new tab)"
-              className="ml-1 inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[#141413] text-[#F6F4F0] text-[13.5px] font-semibold no-underline transition-colors hover:bg-[#2B2A27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
-            >
-              <Linkedin className="w-4 h-4" />
-              <span>View All</span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-            </a>
-          </div>
-        </div>
-
-        {/* Horizontal Snap Carousel with Right-Edge Peek Fade Mask */}
-        <div className="relative" onKeyDown={handleKeyDown}>
-          <div
-            ref={trackRef}
-            onScroll={handleScroll}
-            tabIndex={0}
-            role="region"
-            aria-label="Licenses and certificates carousel"
-            className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory pb-3 pr-4 sm:pr-8 focus:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {VERIFIED_CERTIFICATES.map((cert, idx) => (
-              <motion.article
-                key={cert.name}
-                data-cert-slide
-                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 14 }}
-                whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{
-                  duration: 0.45,
-                  delay: Math.min(idx * 0.03, 0.15),
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group snap-start shrink-0 w-[calc(100vw-44px)] max-w-[340px] sm:w-[calc(50%-8px)] sm:max-w-none lg:w-[31.2%] rounded-xl bg-white border border-[#DED9D0] p-5 sm:p-6 flex flex-col transition-colors duration-200 hover:border-[#141413]/45"
-              >
-                {/* Header: Issuer Logo + Single-Line Name + Year */}
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="h-8 w-8 rounded-md bg-[#F6F4F0] p-1 flex items-center justify-center shrink-0">
-                      {cert.logo ? (
-                        <img
-                          src={cert.logo}
-                          alt={cert.shortOrg}
-                          loading="lazy"
-                          className={`max-h-full max-w-full object-contain ${
-                            cert.isWhiteSvg ? 'brightness-0' : ''
-                          }`}
-                        />
-                      ) : (
-                        <span className="font-mono font-bold text-[9px] tracking-tight text-[#141413]">
-                          {cert.monogram}
-                        </span>
-                      )}
-                    </div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[#5C574F] whitespace-nowrap truncate">
-                      {cert.shortOrg}
-                    </span>
-                  </div>
-                  <span className="font-mono text-[11px] tabular-nums text-[#8A847A] shrink-0">
-                    {cert.issueYear || ''}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="mt-5 text-[17px] sm:text-[18px] font-bold leading-[1.28] tracking-[-0.02em] text-[#141413] line-clamp-2 min-h-[46px]">
-                  {cert.name}
-                </h3>
-
-                {/* Plain Metadata Line (No decorative dots or pills) */}
-                <p className="mt-2 font-mono text-[11px] tabular-nums text-[#767067] truncate">
-                  {cert.dateLabel}
-                  {cert.certId ? ` · ${cert.certId}` : ''}
-                </p>
-
-                {/* Concise Summary */}
-                <p className="mt-3 text-[13.5px] leading-[1.58] text-[#4E4A43] line-clamp-3 mb-6">
-                  {cert.note}
-                </p>
-
-                {/* Footer */}
-                <div className="mt-auto pt-4 border-t border-[#ECE7DF] flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCopiedId(false);
-                      setPreviewCert(cert);
-                    }}
-                    className="inline-flex items-center gap-1 bg-transparent border-0 p-0 text-[12.5px] font-semibold text-[#141413] hover:text-[#6B665E] cursor-pointer whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
-                  >
-                    <span>View credential</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                  <AddToLinkedInButton
-                    cert={{
-                      name: cert.name,
-                      organizationName: cert.organizationName,
-                      issueYear: cert.issueYear,
-                      issueMonth: cert.issueMonth,
-                      expirationYear: cert.expirationYear,
-                      expirationMonth: cert.expirationMonth,
-                      certId: cert.certId,
-                    }}
-                    label="Add to Profile"
-                    className="!min-h-[32px] !px-2.5 !rounded-md !text-[11.5px] !font-semibold !bg-transparent !border !border-[#141413]/25 !text-[#141413] hover:!bg-[#0A66C2] hover:!border-[#0A66C2] hover:!text-white transition-colors shrink-0"
-                  />
-                </div>
-              </motion.article>
-            ))}
-          </div>
-
-          {/* Intentional Right-Edge Fade Mask */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:block pointer-events-none absolute top-0 right-0 bottom-3 w-16 bg-gradient-to-l from-[#F6F4F0] via-[#F6F4F0]/65 to-transparent"
-          />
-        </div>
-
-        {/* Bottom Progress Bar */}
-        <div className="mt-6 flex items-center justify-between">
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Certificate slides">
-            {VERIFIED_CERTIFICATES.map((c, idx) => {
-              const isActive = idx === activeIdx;
-              return (
-                <button
-                  key={c.name}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Go to certificate ${idx + 1}: ${c.name}`}
-                  onClick={() => scrollToIndex(idx)}
-                  className="p-1 bg-transparent border-0 cursor-pointer flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413] rounded-full"
-                >
-                  <motion.span
-                    layout
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className={`block h-[5px] rounded-full transition-colors ${
-                      isActive ? 'w-6 bg-[#141413]' : 'w-[5px] bg-[#C9C3B8] hover:bg-[#8E887E]'
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-          <span className="font-mono text-[12px] font-medium tabular-nums text-[#6B665E]">
-            {String(activeIdx + 1).padStart(2, '0')} / {String(VERIFIED_CERTIFICATES.length).padStart(2, '0')}
-          </span>
-        </div>
-      </div>
-
-      {/* Certificate Preview Modal */}
-      {previewCert && (
-        <div
-          className="fixed inset-0 z-[96] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setPreviewCert(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cert-preview-title"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-2xl bg-[#F6F4F0] border border-[#E2DDD4] p-6 sm:p-7 text-[#141413]"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="h-12 w-12 rounded-xl bg-white border border-black/[0.08] p-2 flex items-center justify-center shrink-0">
-                  {previewCert.logo ? (
-                    <img
-                      src={previewCert.logo}
-                      alt={previewCert.shortOrg}
-                      className={`max-h-full max-w-full object-contain ${
-                        previewCert.isWhiteSvg ? 'brightness-0' : ''
-                      }`}
-                    />
-                  ) : (
-                    <span className="font-mono font-bold text-[11px] text-[#141413]">
-                      {previewCert.monogram}
-                    </span>
-                  )}
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#6B665E]">
-                    {previewCert.organizationName}
-                  </div>
-                  <h3 id="cert-preview-title" className="text-[19px] font-semibold leading-snug mt-0.5">
-                    {previewCert.name}
-                  </h3>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewCert(null)}
-                aria-label="Close certificate preview"
-                className="w-9 h-9 rounded-xl border border-[#D8D2C8] bg-[#EFECE6] text-[#141413] grid place-items-center cursor-pointer hover:bg-[#141413] hover:text-[#F6F4F0] transition-colors shrink-0"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="mt-5 rounded-xl bg-[#EFECE6] border border-[#E2DDD4] p-4 space-y-2.5">
-              <div className="flex items-center justify-between gap-2 text-[12px]">
-                <span className="text-[#6B665E]">Issued / Validity</span>
-                <span className="font-mono tabular-nums text-[#141413] font-medium">
-                  {previewCert.dateLabel}
-                </span>
-              </div>
-              {previewCert.certId && (
-                <div className="flex items-center justify-between gap-2 text-[12px] pt-2.5 border-t border-black/[0.06]">
-                  <span className="text-[#6B665E]">Credential ID</span>
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-mono text-[#141413] font-medium truncate">
-                      {previewCert.certId}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => copyCredentialId(previewCert.certId!)}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#D8D2C8] bg-white text-[11px] font-semibold text-[#141413] cursor-pointer hover:bg-[#141413] hover:text-white transition-colors shrink-0"
-                    >
-                      {copiedId ? (
-                        <>
-                          <Check className="w-3 h-3" /> Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3 h-3" /> Copy
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              )}
-              <p className="pt-2.5 border-t border-black/[0.06] text-[13.5px] leading-[1.6] text-[#4A4640]">
-                {previewCert.note}
-              </p>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <a
-                href={previewCert.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#141413] text-[#F6F4F0] text-[13px] font-semibold no-underline hover:bg-[#2B2A27] transition-colors"
-              >
-                <span>Open on LinkedIn</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-              <AddToLinkedInButton
-                cert={{
-                  name: previewCert.name,
-                  organizationName: previewCert.organizationName,
-                  issueYear: previewCert.issueYear,
-                  issueMonth: previewCert.issueMonth,
-                  expirationYear: previewCert.expirationYear,
-                  expirationMonth: previewCert.expirationMonth,
-                  certId: previewCert.certId,
-                }}
-                label="Add to Profile"
-                className="!min-h-[40px] !px-4 !rounded-xl !text-[13px] !bg-[#0A66C2] hover:!bg-[#004182] !text-white !border-0"
-              />
-            </div>
-          </motion.div>
-        </div>
-      )}
+      {/* Perspective Corridor Gallery — CoderGallery PassageGallery (unmodified) */}
+      <PassageGallery
+        theme={isDay ? 'light' : 'dark'}
+        accent="#FF5A1F"
+        title={TRANSLATIONS[lang].certificates.title}
+        items={galleryItems}
+        depth={320}
+        size={100}
+        radius={8}
+        speed={550}
+        showLabels={true}
+        showControls={true}
+        autoPlay={false}
+      />
     </section>
   );
 };
@@ -868,7 +535,8 @@ const POLAROID_SEED: PolaroidItem[] = [
 
 export const PlaygroundSection: React.FC = () => {
   const boardRef = useRef<HTMLDivElement>(null);
-  const { prefersReducedMotion } = usePortfolio();
+  const { prefersReducedMotion, lang } = usePortfolio();
+  const p = TRANSLATIONS[lang].playground;
   const [items, setItems] = useState(
     POLAROID_SEED.map((it) => ({ ...it, x: it.initX, y: it.initY })),
   );
@@ -908,8 +576,8 @@ export const PlaygroundSection: React.FC = () => {
           transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
           className="jr-display !text-[clamp(2.6rem,6vw,5.2rem)] !leading-[0.84]"
         >
-          <span className="block">What I Do When</span>
-          <span className="block">Nobody Needs a Logo.</span>
+          <span className="block">{p.heading1}</span>
+          <span className="block">{p.heading2}</span>
         </motion.h2>
 
         {/* Polaroids Fan Out Dramatically from Center on Scroll! */}
@@ -973,14 +641,14 @@ export const PlaygroundSection: React.FC = () => {
         </div>
 
         <p className="mt-8 text-[14px] text-[var(--ink-2)]">
-          Move things around. Double-click for a closer look.
+          {p.hint}
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <button type="button" onClick={handleTidy} className="jr-btn flex-1 max-w-[148px]">
-            Tidy up
+            {p.tidyUp}
           </button>
           <button type="button" onClick={handleShuffle} className="jr-btn flex-1 max-w-[148px]">
-            Shuffle
+            {p.shuffle}
           </button>
         </div>
       </div>
@@ -1028,7 +696,8 @@ export const PlaygroundSection: React.FC = () => {
    SECTION 09 — CLOSING MARQUEE FOOTER
    ===================================================================== */
 export const FinalCtaAndFooter: React.FC = () => {
-  const { prefersReducedMotion } = usePortfolio();
+  const { prefersReducedMotion, navigate, lang } = usePortfolio();
+  const t = TRANSLATIONS[lang];
   const ctaRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ctaRef,
@@ -1043,18 +712,19 @@ export const FinalCtaAndFooter: React.FC = () => {
         <div className="wrap !max-w-[1100px] flex flex-col items-center text-center">
           <TrackingEyes size="sm" />
           <span className="jr-note text-2xl text-[var(--muted)] mt-3">
-            still scrolling? might as well say hi
+            {t.contact.note}
           </span>
 
           <motion.h2
             style={prefersReducedMotion ? undefined : { scale: headlineScale, opacity: headlineOpacity }}
             className="jr-display !text-[clamp(3.2rem,8vw,7rem)] !leading-[0.84] mt-5 will-change-transform"
           >
-            Fine. I&apos;ll do it.
+            {t.contact.heading}
           </motion.h2>
 
           <ScrollRevealText
-            text="I've debugged almost every kind of broken system I've ever touched. I'd happily debug and ship yours too."
+            key={`ct-${lang}`}
+            text={t.contact.body}
             className="mt-6 text-[var(--ink)] text-base sm:text-xl font-medium max-w-[42ch] leading-relaxed"
           />
 
@@ -1063,6 +733,13 @@ export const FinalCtaAndFooter: React.FC = () => {
               <Mail className="w-4 h-4" />
               <span>{OWNER.email}</span>
             </a>
+            <button
+              type="button"
+              onClick={() => navigate('prd')}
+              className="jr-btn !bg-transparent !text-[var(--ink)] border border-[var(--line-2)] hover:!border-[var(--ink)]"
+            >
+              <span>{t.contact.prdBtn}</span>
+            </button>
           </div>
         </div>
       </section>
@@ -1070,14 +747,14 @@ export const FinalCtaAndFooter: React.FC = () => {
       <footer className="border-t border-[var(--line)] pt-12 pb-10 overflow-hidden">
         <div className="space-y-2 pb-12">
           <Marquee
-            items={['BACKEND OOMPA LOOMPA', 'CLEAN COMPILATION', 'FASTAPI · DOCKER · AI']}
+            items={t.footer.row1}
             direction="left"
             duration={26}
             itemClassName="jr-display !text-[clamp(2.4rem,6vw,5.2rem)] text-[var(--ink)]"
             separator="—"
           />
           <Marquee
-            items={['ANNOYINGLY EFFECTIVE', '47 PUBLIC REPOS', 'GOOGLE AMBASSADOR 2026']}
+            items={t.footer.row2}
             direction="right"
             duration={30}
             itemClassName="jr-display !text-[clamp(2.4rem,6vw,5.2rem)] text-[var(--muted)]"

@@ -367,6 +367,94 @@ html[data-shift="day"] img.jr-tech-svg {
   margin: 0;
 }
 
+/* PassageGallery scoped visual framing & edge fade (keeps PassageGallery.* unmodified) */
+#jr-certificates .passage-gallery .scene {
+  height: clamp(320px, 40cqw, 460px);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+/* Standard A4 Landscape certificate frame (fits 8 of 10 certs snugly) */
+#jr-certificates .passage-gallery .print {
+  width: calc(clamp(230px, 33cqw, 390px) * var(--scale));
+  aspect-ratio: 1.414 / 1;
+  padding: 5px;
+  gap: 5px;
+}
+
+/* Portrait A4 certificate frame (MAGMA Indonesia API Hack 2026) */
+#jr-certificates .passage-gallery .print:has(img[src*="cert-01-magma"]) {
+  width: auto;
+  height: calc(clamp(260px, 33cqw, 380px) * var(--scale));
+  aspect-ratio: 0.707 / 1;
+}
+
+#jr-certificates .passage-gallery .print img {
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: calc(var(--radius) - 3px);
+}
+
+#jr-certificates .passage-gallery .film button {
+  flex: 0 1 48px;
+  height: 34px;
+}
+
+#jr-certificates .passage-gallery .film img {
+  object-fit: cover;
+}
+
+/* Mobile polish for PassageGallery certificates & SignalMap */
+@media (max-width: 640px) {
+  #jr-certificates .passage-gallery .scene {
+    height: 290px;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 5%,
+      #000 95%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 5%,
+      #000 95%,
+      transparent 100%
+    );
+  }
+
+  #jr-certificates .passage-gallery .print {
+    width: min(82vw, 310px);
+    aspect-ratio: 1.414 / 1;
+  }
+
+  #jr-certificates .passage-gallery .print:has(img[src*="cert-01-magma"]) {
+    width: auto;
+    height: 235px;
+  }
+}
+
+/* Ensure zero horizontal overflow across all mobile viewports */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {

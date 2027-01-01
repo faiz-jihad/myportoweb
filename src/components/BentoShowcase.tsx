@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { usePortfolio } from '../context/PortfolioContext';
+import { TRANSLATIONS } from '../data/translations';
 import type { ProjectItem } from '../data/projects';
 import { DecodeText, ScrollRevealText } from './KineticText';
 
@@ -169,7 +170,8 @@ const WhiteBentoBoard: React.FC<{
 };
 
 export const BentoShowcase: React.FC = () => {
-  const { projects, prefersReducedMotion } = usePortfolio();
+  const { projects, prefersReducedMotion, lang } = usePortfolio();
+  const b = TRANSLATIONS[lang].bento;
   const [showAll, setShowAll] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -200,9 +202,9 @@ export const BentoShowcase: React.FC = () => {
             className="hidden sm:flex flex-col items-center absolute -top-9 left-[10%] text-[var(--ink)] pointer-events-none"
           >
             <span className="jr-note text-[20px] leading-[0.9] text-center">
-              AND
+              {b.note1}
               <br />
-              MY FOOD
+              {b.note2}
             </span>
             <svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
               <path d="M12 2 Q18 18 22 32" className="jr-draw-path" />
@@ -218,15 +220,16 @@ export const BentoShowcase: React.FC = () => {
             className="jr-display !text-[clamp(2.8rem,6.6vw,5.4rem)] !leading-[0.84]"
           >
             <span className="block">
-              <DecodeText text="Things That" durationMs={650} />
+              <DecodeText key={`b1-${lang}`} text={b.heading1} durationMs={650} />
             </span>
             <span className="block">
-              <DecodeText text="Paid the Rent." durationMs={850} delayMs={120} />
+              <DecodeText key={`b2-${lang}`} text={b.heading2} durationMs={850} delayMs={120} />
             </span>
           </motion.h2>
 
           <ScrollRevealText
-            text="I've made enough case studies to know I don't want to read another one. So I'm using bento boxes to show you the systems I've built, at a glance. Less explaining. More showing."
+            key={`bb-${lang}`}
+            text={b.body}
             className="mt-6 text-[var(--ink)] text-[16px] sm:text-[18px] max-w-[44ch] leading-relaxed font-medium"
           />
         </div>
@@ -259,7 +262,7 @@ export const BentoShowcase: React.FC = () => {
               onClick={() => setShowAll((s) => !s)}
               className="jr-btn w-[228px]"
             >
-              {showAll ? 'Show less' : `See more (${remaining})`}
+              {showAll ? b.showLess : b.seeMore(remaining)}
             </motion.button>
           </div>
         )}

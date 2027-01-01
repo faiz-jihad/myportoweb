@@ -9,11 +9,13 @@ import {
 } from '../lib/supabase';
 
 export type ShiftMode = 'night' | 'day';
-export type RouteName = 'home' | 'work' | 'case' | 'admin';
+export type LangCode = 'en' | 'id';
+export type RouteName = 'home' | 'work' | 'case' | 'prd' | 'admin';
 export type DataSourceMode = 'supabase' | 'local';
 
 const PROJECTS_KEY = 'sa-noir-projects-v6';
 const SHIFT_KEY = 'sa-noir-shift-v1';
+const LANG_KEY = 'sa-noir-lang-v1';
 const PASSCODE_KEY = 'sa-noir-admin-passcode-v1';
 const DEFAULT_PASSCODE = 'NOIR2026';
 
@@ -30,6 +32,8 @@ interface PortfolioContextValue {
   refreshProjects: () => Promise<void>;
   shift: ShiftMode;
   toggleShift: () => void;
+  lang: LangCode;
+  setLang: (next: LangCode) => void;
   isFlipping: boolean;
   route: RouteName;
   activeSlug: string | null;
@@ -79,6 +83,16 @@ function loadInitialShift(): ShiftMode {
   return 'night';
 }
 
+function loadInitialLang(): LangCode {
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'en' || saved === 'id') return saved;
+  } catch {
+    // Ignore
+  }
+  return 'en';
+}
+
 function slugify(value: string): string {
   return (
     value
@@ -98,7 +112,22 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [isLoadingProjects, setIsLoadingProjects] = useState<boolean>(dataSource === 'supabase');
   const [dbError, setDbError] = useState<string | null>(null);
   const [shift, setShift] = useState<ShiftMode>(loadInitialShift);
+  const [lang, setLangState] = useState<LangCode>(loadInitialLang);
   const [isFlipping, setIsFlipping] = useState(false);
+
+  const setLang = useCallback((next: LangCode) => {
+    setLangState(next);
+    document.documentElement.lang = next;
+    try {
+      localStorage.setItem(LANG_KEY, next);
+    } catch {
+      // Ignore
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   const [route, setRoute] = useState<RouteName>('home');
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
 
@@ -211,6 +240,9 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     } else if (raw === 'work') {
       setRoute('work');
       setActiveSlug(null);
+    } else if (raw === 'prd') {
+      setRoute('prd');
+      setActiveSlug(null);
     } else if (raw === 'admin') {
       setRoute('admin');
       setActiveSlug(null);
@@ -266,9 +298,11 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           ? '#/'
           : nextRoute === 'work'
             ? '#/work'
-            : nextRoute === 'admin'
-              ? '#/admin'
-              : `#/work/${slug || ''}`;
+            : nextRoute === 'prd'
+              ? '#/prd'
+              : nextRoute === 'admin'
+                ? '#/admin'
+                : `#/work/${slug || ''}`;
 
       const apply = () => {
         if (window.location.hash !== targetHash) {
@@ -540,6 +574,8 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         refreshProjects,
         shift,
         toggleShift,
+        lang,
+        setLang,
         isFlipping,
         route,
         activeSlug,
