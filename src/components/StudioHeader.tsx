@@ -132,13 +132,18 @@ export const StudioHeader: React.FC = () => {
         }`}
       >
         <div className="wrap h-[68px] flex items-center justify-between gap-4">
-          {/* Left Wordmark */}
+          {/* Left Brand Mark + Wordmark */}
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="bg-transparent border-0 p-0 text-[var(--ink)] font-bold text-[15px] tracking-[-0.02em] cursor-pointer hover:opacity-75 transition-opacity"
+            className="inline-flex items-center gap-2.5 bg-transparent border-0 p-0 text-[var(--ink)] font-bold text-[15px] tracking-[-0.02em] cursor-pointer hover:opacity-75 transition-opacity"
           >
-            Faiz Jihad
+            <img
+              src="/fa-logo.png"
+              alt="FA Logo"
+              className="h-6 w-auto rounded-[4px] object-contain"
+            />
+            <span>Faiz Al Baihaqi</span>
           </button>
 
           {/* Right Minimal Controls */}
