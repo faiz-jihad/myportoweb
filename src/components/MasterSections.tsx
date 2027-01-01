@@ -272,7 +272,7 @@ export const AboutSection: React.FC = () => {
             </div>
             <div className="absolute bottom-0 inset-x-0 px-6 pb-5 pt-16 bg-gradient-to-t from-[#121212] via-[#121212]/80 to-transparent flex items-end justify-between text-xs text-white/70">
               <span>Politeknik Negeri Indramayu</span>
-              <span className="font-bold text-white">IPK {OWNER.gpa}</span>
+              <span className="font-bold text-white">2024–2026</span>
             </div>
           </div>
         </motion.div>

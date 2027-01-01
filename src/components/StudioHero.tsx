@@ -366,10 +366,10 @@ export const StudioHero: React.FC = () => {
               </div>
               <div className="jr-bento-tile p-5 text-left">
                 <div className="jr-display !text-3xl sm:!text-4xl text-[var(--ink)]">
-                  <RollNumber value={3.86} decimals={2} durationMs={1200} />
+                  <RollNumber value={10} suffix="+" durationMs={1100} />
                 </div>
                 <div className="text-[11px] sm:text-xs text-[var(--muted)] mt-1.5">
-                  <DecodeText text="IPK · Polindra" durationMs={700} />
+                  <DecodeText text="Verified Certs" durationMs={700} />
                 </div>
               </div>
               <div className="jr-bento-tile p-5 text-left">

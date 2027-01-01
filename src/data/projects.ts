@@ -40,7 +40,6 @@ export const OWNER = {
   linkedin: 'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/',
   campus: 'Politeknik Negeri Indramayu',
   major: 'D-III Teknik Informatika (2024–2026)',
-  gpa: '3.86',
 };
 
 export const DEFAULT_PROJECTS: ProjectItem[] = [
@@ -639,9 +638,9 @@ export const DICTIONARY_ENTRIES = [
     def: 'Official 2026 representative certified by Google Indonesia for Politeknik Negeri Indramayu — bridging campus talent and modern technology.',
   },
   {
-    term: 'IPK 3.86',
-    pron: '/ˌaɪ.piːˈkeɪ 3.86/',
-    def: 'Consistent academic record across four semesters of D-III Teknik Informatika at Politeknik Negeri Indramayu.',
+    term: '10+ Verified Certificates',
+    pron: '/linkedin.com/certifications/',
+    def: 'Verified credentials from Google Indonesia, Kementerian ESDM, IBM SkillsBuild, CODEPOLITAN, PNUP, UGM, and IT Solution Yogyakarta.',
   },
   {
     term: 'Multi-Hackathon Builder',
@@ -656,7 +655,7 @@ export const SHELF_CHAPTERS = [
     num: 'I',
     title: 'Education',
     eyebrow: 'Politeknik Negeri Indramayu',
-    summary: 'D-III Teknik Informatika with a strong 3.86 GPA record and 47 public GitHub repositories.',
+    summary: 'D-III Teknik Informatika with 47+ public GitHub repositories and national hackathon experience.',
     detail: 'Grounded in software engineering, database architecture, enterprise systems, and applied AI.',
     tone: '#8A1412',
   },
@@ -713,6 +712,6 @@ export const REASONS_TO_CLOSE = [
   {
     no: '05',
     title: 'Certified Leadership.',
-    text: 'Google Student Ambassador 2026, IPK 3.86, and former Head of Media Branding at Forum OSIS Jawa Barat.',
+    text: 'Google Student Ambassador 2026, GDG Polindra member, and former Head of Media Branding at Forum OSIS Jawa Barat.',
   },
 ];

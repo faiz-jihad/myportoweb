@@ -4,7 +4,7 @@
 
 ## Quick Facts
 - **Full Name:** Faiz Jihad Al Baihaqi (also known as Faiz Al Baihaqi / `faiz-jihad`)
-- **Education:** D-III Teknik Informatika, Politeknik Negeri Indramayu (GPA: 3.86)
+- **Education:** D-III Teknik Informatika, Politeknik Negeri Indramayu
 - **Experience:** Backend Developer Intern at IT Solution Yogyakarta (FastAPI, Laravel, REST API, Docker)
 - **Leadership:** Google Student Ambassador 2026 (Google Indonesia), GDG Polindra, former Head of Media Branding at Forum OSIS Jawa Barat
 - **Public Repositories:** 47+ on GitHub
