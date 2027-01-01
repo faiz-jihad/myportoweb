@@ -1,0 +1,53 @@
+# Faiz Jihad Al Baihaqi — Official Portfolio Summary
+
+> Backend Developer, AI/ML Engineer, and Google Student Ambassador 2026 based in Indramayu, West Java, Indonesia.
+
+## Quick Facts
+- **Full Name:** Faiz Jihad Al Baihaqi (also known as Faiz Al Baihaqi / `faiz-jihad`)
+- **Education:** D-III Teknik Informatika, Politeknik Negeri Indramayu (GPA: 3.86)
+- **Experience:** Backend Developer Intern at IT Solution Yogyakarta (FastAPI, Laravel, REST API, Docker)
+- **Leadership:** Google Student Ambassador 2026 (Google Indonesia), GDG Polindra, former Head of Media Branding at Forum OSIS Jawa Barat
+- **Public Repositories:** 47+ on GitHub
+- **Location:** Indramayu, Jawa Barat, Indonesia
+
+## Core Tech Stack
+- **Backend & APIs:** FastAPI, Laravel 11/12, REST API, PostgreSQL, MySQL 8, Prisma, Filament v3
+- **AI & Machine Learning:** PyTorch Geometric (Hetero R-GCN), Google Gemini, RAG Pipelines, MobileNetV2, Python
+- **Frontend & Mobile:** React 19, Next.js 14, TypeScript, Tailwind CSS, Flutter / Dart, Nuxt
+- **Cloud & DevOps:** Docker, Supabase, Vercel, GitHub Actions, Firebase RTDB, Stripe
+
+## Featured Projects
+- **AURA-JKN** — Autonomous relational anti-fraud system for BPJS Kesehatan Healthkathon 2026 (Hetero R-GCN, XAI, LLM Audit Copilot)
+- **RETIVA** — Diabetic retinopathy screening platform for Joints UGM Hackathon (Next.js 14, Flutter, Clean Architecture)
+- **P.A.D.I.** — Predictive Agriculture & Disease Intelligence for KMIPN VIII 2026 (Flutter, Laravel + Reverb, FastAPI, Gemini AI)
+- **MAGMA API Hack** — Geological hazard intelligence app for Kementerian ESDM (Youth Innovator Award)
+- **Seed AI** — Smart early disease detection for Hackathon ITB (Python, Computer Vision)
+- **Kost H Royani** — Editorial property site with SEO/GEO/AEO optimization (`https://kost-hroyani.vercel.app`)
+- **BSQ ALL-FIVE** — 3D interactive basketball franchise portal (`https://web-basketball-team.vercel.app`)
+- **Campus Expo 2026** — Official event portal (`https://webcexpo26.vercel.app`)
+- **DVDs Zone UK** — Full-stack e-commerce with Supabase, Stripe & PayPal (`https://azrayandvds.vercel.app`)
+- **SIMPAD** — School QR attendance & digital alumni platform (Laravel + Filament v3)
+- **MataCeria & MataCeria Refraction** — Eye-health AI backend (FastAPI, Docker, MobileNetV2, RAG) and Laravel telemedicine backend
+- **SERA** — Industrial equipment reliability dashboard for CALIBER 2026
+- **TEMAN DAFTAR** — Onboarding recovery intelligence for MARTECH Hack@thon 2026 (SimInvest × 1ENGAGE | Meta)
+- **Database Warriors v9** — Real-time multiplayer quiz game (`https://gamequiz-live-server.vercel.app`)
+- **Panti Al-Idris** — Foundation profile & donor trust portal (Laravel Blade)
+- **AI-Agentku (JARVIS)** — Academic research AI agent powered by Google Gemini
+
+## Verified Credentials (LinkedIn)
+- MAGMA Indonesia API Hack 2026: Youth Innovator — Kementerian ESDM (ID: `10.Stf/GL.06/BGV/2026`)
+- Industrial Internship Certificate (Full-Stack Dev) — IT Solution Yogyakarta
+- 2nd Place | KMIPN VIII 2026 — Politeknik Negeri Ujung Pandang
+- Google Student Ambassador Programme — Google Indonesia
+- AI Ethics & Introduction to Generative AI — IBM SkillsBuild (IDs: `ALM-COURSE_4058927`, `ALM-COURSE_4058859`)
+- Dasar-dasar dan Penggunaan Generatif AI — CODEPOLITAN (ID: `CPRAI-CR/2026/IV/2251`)
+- Hackathon Participation (11th Standings) — Universitas Gadjah Mada
+- Kolokium Kegiatan PSDMBP 2026 — Kementerian ESDM
+- Hafiz Certificate (15 Juz) — Al-Hikmah Cirebon
+
+## Links & Contact
+- Email: faizalba74@gmail.com
+- GitHub: https://github.com/faiz-jihad
+- LinkedIn: https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/
+- Instagram: https://www.instagram.com/faizalbaihaqi_/
+
