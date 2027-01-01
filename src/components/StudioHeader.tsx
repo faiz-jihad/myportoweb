@@ -136,22 +136,22 @@ export const StudioHeader: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="inline-flex items-center gap-2.5 bg-transparent border-0 p-0 text-[var(--ink)] font-bold text-[15px] tracking-[-0.02em] cursor-pointer hover:opacity-75 transition-opacity"
+            className="inline-flex items-center gap-2 bg-transparent border-0 p-0 text-[var(--ink)] font-bold text-[14px] sm:text-[15px] tracking-[-0.02em] cursor-pointer hover:opacity-75 transition-opacity min-w-0"
           >
             <img
               src="/fa-logo.png"
               alt="FA Logo"
-              className="h-6 w-auto rounded-[4px] object-contain"
+              className="h-6 w-auto rounded-[4px] object-contain shrink-0"
             />
-            <span>Faiz Al Baihaqi</span>
+            <span className="truncate">Faiz Al Baihaqi</span>
           </button>
 
           {/* Right Minimal Controls */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => navigate('work')}
-              className={`hidden sm:inline-block bg-transparent border-0 px-2 py-1 text-[13px] cursor-pointer transition-opacity ${
+              className={`inline-block bg-transparent border-0 px-2 py-1 text-[12.5px] sm:text-[13px] cursor-pointer transition-opacity whitespace-nowrap ${
                 route === 'work' || route === 'case'
                   ? 'text-[var(--ink)] font-bold'
                   : 'text-[var(--muted)] hover:text-[var(--ink)]'
@@ -224,7 +224,7 @@ export const StudioHeader: React.FC = () => {
       {soundOn && (
         <aside
           aria-label="Now playing: Robbers by The 1975"
-          className="fixed bottom-4 left-4 z-[75] w-[260px] rounded-[14px] bg-[#161616]/95 backdrop-blur-md border border-white/15 p-3 shadow-[0_20px_50px_rgba(0,0,0,0.65)] text-white"
+          className="fixed bottom-3 left-3 right-3 sm:right-auto sm:bottom-4 sm:left-4 sm:w-[268px] z-[75] rounded-[14px] bg-[#161616]/95 backdrop-blur-md border border-white/15 p-3 shadow-[0_20px_50px_rgba(0,0,0,0.65)] text-white"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">

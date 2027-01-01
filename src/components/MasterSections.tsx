@@ -11,7 +11,6 @@ import {
   Instagram,
   Linkedin,
   Mail,
-  MessageCircle,
   X,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
@@ -595,21 +594,20 @@ export const CertificatesSection: React.FC = () => {
               <motion.article
                 key={cert.name}
                 data-cert-slide
-                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
+                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 14 }}
                 whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{
-                  type: 'spring',
-                  stiffness: 260,
-                  damping: 26,
-                  delay: Math.min(idx * 0.04, 0.2),
+                  duration: 0.45,
+                  delay: Math.min(idx * 0.03, 0.15),
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group snap-start shrink-0 w-[86%] sm:w-[calc(50%-8px)] lg:w-[31.2%] rounded-[20px] bg-white border border-black/[0.07] p-6 sm:p-7 flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:border-black/[0.15] hover:shadow-[0_24px_60px_-24px_rgba(20,20,19,0.16)]"
+                className="group snap-start shrink-0 w-[88%] sm:w-[calc(50%-8px)] lg:w-[31.2%] rounded-xl bg-white border border-[#DED9D0] p-5 sm:p-6 flex flex-col transition-colors duration-200 hover:border-[#141413]/45"
               >
-                {/* Top Meta Row: Logo + Single-Line Issuer + Oversized Index */}
+                {/* Header: Issuer Logo + Single-Line Name + Year */}
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="h-9 w-9 rounded-[10px] bg-[#F6F4F0] border border-black/[0.06] p-1.5 flex items-center justify-center shrink-0">
+                    <div className="h-8 w-8 rounded-md bg-[#F6F4F0] p-1 flex items-center justify-center shrink-0">
                       {cert.logo ? (
                         <img
                           src={cert.logo}
@@ -625,52 +623,43 @@ export const CertificatesSection: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6B665E] whitespace-nowrap truncate">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[#5C574F] whitespace-nowrap truncate">
                       {cert.shortOrg}
                     </span>
                   </div>
-                  <span className="font-mono text-[12px] font-medium tabular-nums text-[#B5AFA5] group-hover:text-[#141413] transition-colors shrink-0">
-                    {String(idx + 1).padStart(2, '0')}
+                  <span className="font-mono text-[11px] tabular-nums text-[#8A847A] shrink-0">
+                    {cert.issueYear || ''}
                   </span>
                 </div>
 
-                {/* Title — Aligned Baseline Across All Cards */}
-                <h3 className="mt-6 text-[19px] font-bold leading-[1.22] tracking-[-0.025em] text-[#141413] line-clamp-2 min-h-[47px]">
+                {/* Title */}
+                <h3 className="mt-5 text-[17px] sm:text-[18px] font-bold leading-[1.28] tracking-[-0.02em] text-[#141413] line-clamp-2 min-h-[46px]">
                   {cert.name}
                 </h3>
 
-                {/* Subtle Pill Metadata Row */}
-                <div className="mt-3 flex items-center gap-2 min-w-0">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F6F4F0] border border-black/[0.06] font-mono text-[10.5px] tabular-nums text-[#5C574F] whitespace-nowrap shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                    {cert.dateLabel}
-                  </span>
-                  {cert.certId && (
-                    <span className="font-mono text-[10px] text-[#8E887E] truncate">
-                      ID {cert.certId}
-                    </span>
-                  )}
-                </div>
+                {/* Plain Metadata Line (No decorative dots or pills) */}
+                <p className="mt-2 font-mono text-[11px] tabular-nums text-[#767067] truncate">
+                  {cert.dateLabel}
+                  {cert.certId ? ` · ${cert.certId}` : ''}
+                </p>
 
-                {/* Description */}
-                <p className="mt-4 text-[13.5px] leading-[1.6] text-[#5C574F] line-clamp-3 mb-7">
+                {/* Concise Summary */}
+                <p className="mt-3 text-[13.5px] leading-[1.58] text-[#4E4A43] line-clamp-3 mb-6">
                   {cert.note}
                 </p>
 
-                {/* Minimal Modern Footer */}
-                <div className="mt-auto pt-4 border-t border-black/[0.07] flex items-center justify-between gap-2">
+                {/* Footer */}
+                <div className="mt-auto pt-4 border-t border-[#ECE7DF] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => {
                       setCopiedId(false);
                       setPreviewCert(cert);
                     }}
-                    className="group/btn inline-flex items-center gap-1.5 bg-transparent border-0 p-0 text-[12.5px] font-semibold text-[#141413] hover:text-[#6B665E] cursor-pointer whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
+                    className="inline-flex items-center gap-1 bg-transparent border-0 p-0 text-[12.5px] font-semibold text-[#141413] hover:text-[#6B665E] cursor-pointer whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
                   >
-                    <span className="underline decoration-black/20 underline-offset-4 group-hover/btn:decoration-black">
-                      Preview
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                    <span>View credential</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                   <AddToLinkedInButton
                     cert={{
@@ -683,7 +672,7 @@ export const CertificatesSection: React.FC = () => {
                       certId: cert.certId,
                     }}
                     label="Add to Profile"
-                    className="!min-h-[34px] !px-3.5 !rounded-full !text-[11.5px] !font-semibold !bg-[#141413] hover:!bg-[#0A66C2] !text-white !border-0 transition-colors shrink-0"
+                    className="!min-h-[32px] !px-2.5 !rounded-md !text-[11.5px] !font-semibold !bg-transparent !border !border-[#141413]/25 !text-[#141413] hover:!bg-[#0A66C2] hover:!border-[#0A66C2] hover:!text-white transition-colors shrink-0"
                   />
                 </div>
               </motion.article>
@@ -986,11 +975,11 @@ export const PlaygroundSection: React.FC = () => {
         <p className="mt-8 text-[14px] text-[var(--ink-2)]">
           Move things around. Double-click for a closer look.
         </p>
-        <div className="mt-5 flex items-center justify-center gap-3">
-          <button type="button" onClick={handleTidy} className="jr-btn w-[144px]">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onClick={handleTidy} className="jr-btn flex-1 max-w-[148px]">
             Tidy up
           </button>
-          <button type="button" onClick={handleShuffle} className="jr-btn w-[144px]">
+          <button type="button" onClick={handleShuffle} className="jr-btn flex-1 max-w-[148px]">
             Shuffle
           </button>
         </div>
@@ -1072,16 +1061,7 @@ export const FinalCtaAndFooter: React.FC = () => {
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <a href={`mailto:${OWNER.email}`} className="jr-btn">
               <Mail className="w-4 h-4" />
-              <span>Work with me.</span>
-            </a>
-            <a
-              href={OWNER.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="jr-btn-ghost"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp</span>
+              <span>{OWNER.email}</span>
             </a>
           </div>
         </div>

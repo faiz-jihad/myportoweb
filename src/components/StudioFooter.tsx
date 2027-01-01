@@ -1,12 +1,9 @@
 import React from 'react';
-import { Github, Instagram, Linkedin, Mail, MessageCircle, Settings2 } from 'lucide-react';
-import { usePortfolio } from '../context/PortfolioContext';
+import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { OWNER } from '../data/projects';
 import { TrackingEyes } from './StudioHero';
 
 export const StudioFooter: React.FC = () => {
-  const { navigate } = usePortfolio();
-
   return (
     <footer id="jr-contact" className="border-t border-[var(--line)] py-20 sm:py-28">
       <div className="wrap flex flex-col items-center text-center">
@@ -24,15 +21,6 @@ export const StudioFooter: React.FC = () => {
           <a href={`mailto:${OWNER.email}`} className="jr-btn">
             <Mail className="w-4 h-4" />
             <span>{OWNER.email}</span>
-          </a>
-          <a
-            href={OWNER.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="jr-btn-ghost"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>WhatsApp</span>
           </a>
         </div>
 
@@ -64,18 +52,10 @@ export const StudioFooter: React.FC = () => {
             <Instagram className="w-4 h-4" />
             <span>Instagram</span>
           </a>
-          <button
-            type="button"
-            onClick={() => navigate('admin')}
-            className="inline-flex items-center gap-1.5 bg-transparent border-0 p-0 text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
-          >
-            <Settings2 className="w-4 h-4" />
-            <span>Admin Vault</span>
-          </button>
         </div>
 
         <p className="mt-10 text-xs text-[var(--muted)]">
-          © {new Date().getFullYear()} {OWNER.fullName} · Indramayu, Indonesia · Supabase-Ready Admin
+          © {new Date().getFullYear()} {OWNER.fullName} · Indramayu, Indonesia
         </p>
       </div>
     </footer>

@@ -36,9 +36,6 @@ export const OWNER = {
   timezone: 'Asia/Jakarta',
   email: 'faizalba74@gmail.com',
   github: 'https://github.com/faiz-jihad',
-  whatsappDisplay: '+62 858-4680-1239',
-  whatsappHref:
-    'https://wa.me/6285846801239?text=Halo%20Faiz%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi.',
   instagram: 'https://www.instagram.com/faizalbaihaqi_/',
   linkedin: 'https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/',
   campus: 'Politeknik Negeri Indramayu',

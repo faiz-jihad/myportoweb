@@ -22,7 +22,7 @@
   --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-note: "Caveat", cursive;
 
-  --jr-display-size: clamp(2.85rem, 6.2vw, 5.4rem);
+  --jr-display-size: clamp(2.45rem, 6.2vw, 5.4rem);
   --ease-jr: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-sharp: cubic-bezier(0.77, 0, 0.18, 1);
   --gutter: clamp(1rem, 3.2vw, 3rem);
@@ -50,6 +50,7 @@ html[data-shift="day"] {
 html {
   scroll-behavior: smooth;
   background: var(--bg);
+  overflow-x: clip;
 }
 
 body {
@@ -89,6 +90,11 @@ body {
 }
 html[data-shift="day"] ::-webkit-scrollbar-thumb {
   background: rgba(18, 18, 18, 0.22);
+}
+
+a,
+button {
+  touch-action: manipulation;
 }
 
 /* Accessibility focus matching Jorge's dashed outline */
