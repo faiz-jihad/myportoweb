@@ -588,7 +588,7 @@ export const CertificatesSection: React.FC = () => {
             tabIndex={0}
             role="region"
             aria-label="Licenses and certificates carousel"
-            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 pr-8 focus:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory pb-3 pr-4 sm:pr-8 focus:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {VERIFIED_CERTIFICATES.map((cert, idx) => (
               <motion.article
@@ -602,7 +602,7 @@ export const CertificatesSection: React.FC = () => {
                   delay: Math.min(idx * 0.03, 0.15),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group snap-start shrink-0 w-[88%] sm:w-[calc(50%-8px)] lg:w-[31.2%] rounded-xl bg-white border border-[#DED9D0] p-5 sm:p-6 flex flex-col transition-colors duration-200 hover:border-[#141413]/45"
+                className="group snap-start shrink-0 w-[calc(100vw-44px)] max-w-[340px] sm:w-[calc(50%-8px)] sm:max-w-none lg:w-[31.2%] rounded-xl bg-white border border-[#DED9D0] p-5 sm:p-6 flex flex-col transition-colors duration-200 hover:border-[#141413]/45"
               >
                 {/* Header: Issuer Logo + Single-Line Name + Year */}
                 <div className="flex items-center justify-between gap-3">
@@ -649,7 +649,7 @@ export const CertificatesSection: React.FC = () => {
                 </p>
 
                 {/* Footer */}
-                <div className="mt-auto pt-4 border-t border-[#ECE7DF] flex items-center justify-between gap-2">
+                <div className="mt-auto pt-4 border-t border-[#ECE7DF] flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5">
                   <button
                     type="button"
                     onClick={() => {

@@ -58,7 +58,7 @@ const WhiteBentoBoard: React.FC<{
         onClick={() => navigate('case', project.slug)}
         className="w-full bg-white p-1.5 rounded-[12px] border-0 cursor-pointer text-left shadow-[0_26px_64px_rgba(0,0,0,0.62)] transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:rotate-[-0.6deg] overflow-hidden"
       >
-        <div className="grid grid-cols-2 gap-1.5">
+        <div className="grid grid-cols-2 gap-1 sm:gap-1.5">
           <div className="aspect-[4/3] rounded-[6px] overflow-hidden bg-[#181818] relative">
             {imgA ? (
               <img
@@ -68,48 +68,48 @@ const WhiteBentoBoard: React.FC<{
                 className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.08]"
               />
             ) : (
-              <div className="w-full h-full p-3 flex flex-col justify-between text-white">
+              <div className="w-full h-full p-2.5 sm:p-3 flex flex-col justify-between text-white">
                 <span className="text-[9px] font-bold uppercase tracking-widest opacity-60">
                   {project.caseFileNumber}
                 </span>
-                <span className="jr-display !text-lg leading-none">{project.title}</span>
+                <span className="jr-display !text-base sm:!text-lg leading-none">{project.title}</span>
               </div>
             )}
           </div>
 
           <div
-            className="aspect-[4/3] rounded-[6px] p-3 flex flex-col justify-between text-white overflow-hidden"
+            className="aspect-[4/3] rounded-[6px] p-2.5 sm:p-3 flex flex-col justify-between text-white overflow-hidden"
             style={{ background: project.accentColor }}
           >
             <span className="text-[9px] font-extrabold uppercase tracking-[0.14em] opacity-85">
               {project.year}
             </span>
-            <div className="jr-display !text-[clamp(1.15rem,2vw,1.65rem)] !leading-[0.88] text-white">
+            <div className="jr-display !text-[clamp(1.05rem,2vw,1.65rem)] !leading-[0.88] text-white break-words">
               {project.title}
             </div>
           </div>
 
-          <div className="col-span-2 grid grid-cols-12 gap-1.5">
-            <div className="col-span-5 flex flex-col gap-1.5">
-              <div className="flex-1 rounded-[6px] bg-[#121212] text-white p-3 flex flex-col justify-between min-h-[96px]">
-                <span className="text-[9px] uppercase tracking-wider text-white/55">
+          <div className="col-span-2 grid grid-cols-12 gap-1 sm:gap-1.5">
+            <div className="col-span-5 flex flex-col gap-1 sm:gap-1.5">
+              <div className="flex-1 rounded-[6px] bg-[#121212] text-white p-2.5 sm:p-3 flex flex-col justify-between min-h-[76px] sm:min-h-[96px]">
+                <span className="text-[9px] uppercase tracking-wider text-white/55 truncate">
                   {project.metrics[0]?.label || 'Role'}
                 </span>
-                <span className="font-extrabold text-xs sm:text-sm leading-tight">
+                <span className="font-extrabold text-[11px] sm:text-sm leading-tight break-words">
                   {project.metrics[0]?.value || project.category}
                 </span>
               </div>
-              <div className="flex-1 rounded-[6px] bg-[#EAE8E1] text-[#121212] p-3 flex flex-col justify-between min-h-[82px]">
-                <span className="text-[9px] uppercase tracking-wider text-black/55">
+              <div className="flex-1 rounded-[6px] bg-[#EAE8E1] text-[#121212] p-2.5 sm:p-3 flex flex-col justify-between min-h-[70px] sm:min-h-[82px]">
+                <span className="text-[9px] uppercase tracking-wider text-black/55 truncate">
                   {project.metrics[1]?.label || 'Location'}
                 </span>
-                <span className="font-extrabold text-xs leading-tight">
+                <span className="font-extrabold text-[11px] sm:text-xs leading-tight break-words">
                   {project.metrics[1]?.value || project.location}
                 </span>
               </div>
             </div>
 
-            <div className="col-span-7 rounded-[6px] overflow-hidden bg-[#1D1D1D] min-h-[184px] relative">
+            <div className="col-span-7 rounded-[6px] overflow-hidden bg-[#1D1D1D] min-h-[150px] sm:min-h-[184px] relative">
               {imgB ? (
                 <img
                   src={imgB}
@@ -118,20 +118,20 @@ const WhiteBentoBoard: React.FC<{
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.08]"
                 />
               ) : (
-                <div className="w-full h-full p-4 flex items-end text-white text-xs font-medium leading-snug">
+                <div className="w-full h-full p-3 sm:p-4 flex items-end text-white text-[11px] sm:text-xs font-medium leading-snug">
                   {project.summary}
                 </div>
               )}
             </div>
           </div>
 
-          <div className="col-span-2 grid grid-cols-12 gap-1.5">
-            <div className="col-span-7 rounded-[6px] bg-[#141414] text-white p-3 flex flex-col justify-between min-h-[86px]">
-              <p className="text-[10.5px] leading-snug text-white/80 line-clamp-3 m-0">
+          <div className="col-span-2 grid grid-cols-12 gap-1 sm:gap-1.5">
+            <div className="col-span-7 rounded-[6px] bg-[#141414] text-white p-2.5 sm:p-3 flex flex-col justify-between min-h-[76px] sm:min-h-[86px]">
+              <p className="text-[10px] sm:text-[10.5px] leading-snug text-white/80 line-clamp-3 m-0">
                 {project.summary}
               </p>
             </div>
-            <div className="col-span-5 rounded-[6px] overflow-hidden bg-[#222] min-h-[86px]">
+            <div className="col-span-5 rounded-[6px] overflow-hidden bg-[#222] min-h-[76px] sm:min-h-[86px]">
               {imgC ? (
                 <img
                   src={imgC}
@@ -140,7 +140,7 @@ const WhiteBentoBoard: React.FC<{
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.08]"
                 />
               ) : (
-                <div className="w-full h-full p-3 flex items-center justify-center text-white jr-display !text-sm bg-[#1A1A1A]">
+                <div className="w-full h-full p-2.5 sm:p-3 flex items-center justify-center text-white jr-display !text-sm bg-[#1A1A1A]">
                   {project.tags[0] || 'LIVE'}
                 </div>
               )}
@@ -154,7 +154,7 @@ const WhiteBentoBoard: React.FC<{
           <button
             type="button"
             onClick={() => navigate('case', project.slug)}
-            className="bg-transparent border-0 p-0 text-white font-bold cursor-pointer hover:opacity-75 transition-opacity"
+            className="bg-transparent border-0 p-0 text-[var(--ink)] font-bold cursor-pointer hover:opacity-75 transition-opacity"
           >
             {project.title}
           </button>
