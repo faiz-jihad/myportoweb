@@ -49,13 +49,13 @@ export const WorkPage: React.FC = () => {
 
       <section className="py-6 border-b border-[var(--line)] sticky top-[68px] z-30 backdrop-blur-md bg-[var(--bg)]/85">
         <div className="wrap flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex gap-2 overflow-x-auto flex-nowrap sm:flex-wrap pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {STATUS_FILTERS.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 onClick={() => setFilter(f.id)}
-                className={`min-h-[38px] px-4 rounded-lg text-xs font-bold border cursor-pointer transition-colors ${
+                className={`min-h-[38px] px-4 rounded-lg text-xs font-bold border cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                   filter === f.id
                     ? 'bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)]'
                     : 'bg-transparent text-[var(--ink)] border-[var(--line-2)] hover:border-[var(--ink)]'
@@ -86,9 +86,9 @@ export const WorkPage: React.FC = () => {
               <p className="text-[var(--muted)] mt-2 text-sm">Try a different keyword or filter.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {filtered.map((project) => (
-                <article key={project.id} className="jr-bento-tile flex flex-col group">
+                <article key={project.id} className="jr-bento-tile h-full flex flex-col group">
                   <button
                     type="button"
                     onClick={() => navigate('case', project.slug)}
@@ -157,33 +157,38 @@ export const WorkPage: React.FC = () => {
                     )}
                   </button>
 
-                  <div className="p-6 flex flex-col flex-1">
-                    <div className="flex items-center justify-between text-xs text-[var(--muted)]">
-                      <span>{project.category}</span>
-                      <span>{project.year}</span>
+                  <div className="p-4 sm:p-5 flex flex-col flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[var(--muted)]">
+                      <span className="truncate">{project.category}</span>
+                      <span className="shrink-0 tabular-nums">{project.year}</span>
                     </div>
-                    <h2 className="font-extrabold text-2xl mt-2 tracking-tight">
+                    <h2 className="font-bold text-lg sm:text-xl mt-1.5 tracking-tight line-clamp-1">
                       <button
                         type="button"
                         onClick={() => navigate('case', project.slug)}
-                        className="bg-transparent border-0 p-0 text-inherit cursor-pointer hover:opacity-75 transition-opacity text-left"
+                        className="bg-transparent border-0 p-0 text-inherit cursor-pointer hover:opacity-75 transition-opacity text-left truncate max-w-full"
                       >
                         {project.title}
                       </button>
                     </h2>
-                    <p className="text-sm text-[var(--muted)] mt-2 flex-1">{project.summary}</p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {project.tags.slice(0, 4).map((t) => (
-                        <span key={t} className="text-[11px] px-2.5 py-0.5 rounded-full border border-[var(--line)] text-[var(--ink-2)]">
+                    <p className="text-[13px] leading-relaxed text-[var(--muted)] mt-2 line-clamp-2 min-h-[40px]">
+                      {project.summary}
+                    </p>
+                    <div className="mt-3.5 mb-4 flex flex-wrap gap-1.5">
+                      {project.tags.slice(0, 3).map((t) => (
+                        <span
+                          key={t}
+                          className="text-[10.5px] font-mono px-2.5 py-0.5 rounded-full border border-[var(--line)] text-[var(--ink-2)] whitespace-nowrap"
+                        >
                           {t}
                         </span>
                       ))}
                     </div>
-                    <div className="mt-5 pt-4 border-t border-[var(--line)] flex items-center justify-between">
+                    <div className="mt-auto pt-4 border-t border-[var(--line)] flex items-center justify-between gap-2">
                       <button
                         type="button"
                         onClick={() => navigate('case', project.slug)}
-                        className="link-noir"
+                        className="link-noir text-[13px]"
                       >
                         Open case →
                       </button>
@@ -192,7 +197,7 @@ export const WorkPage: React.FC = () => {
                           href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] no-underline"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] no-underline whitespace-nowrap shrink-0"
                         >
                           <span>Visit</span>
                           <ExternalLink className="w-3.5 h-3.5" />

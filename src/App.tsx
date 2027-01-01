@@ -4,6 +4,7 @@ import { PortfolioProvider, usePortfolio } from './context/PortfolioContext';
 import { useLenis } from './hooks/useLenis';
 import { StudioHeader } from './components/StudioHeader';
 import { StudioHero } from './components/StudioHero';
+import { WelcomeSplash } from './components/WelcomeSplash';
 import { Marquee } from './components/Marquee';
 import { BentoShowcase } from './components/BentoShowcase';
 import {
@@ -87,6 +88,7 @@ const AppShell: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <WelcomeSplash />
       <div className="studio-grain" aria-hidden="true" />
       {!prefersReducedMotion && route !== 'admin' && <ScrollProgressHairline />}
       <StudioHeader />
