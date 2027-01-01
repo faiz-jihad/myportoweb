@@ -3,16 +3,59 @@ import { ExternalLink, Search } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import type { ProjectStatus } from '../data/projects';
 import { StudioFooter } from '../components/StudioFooter';
+import type { LangCode } from '../context/PortfolioContext';
 
-const STATUS_FILTERS: { id: 'all' | ProjectStatus; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'live', label: 'Live' },
-  { id: 'soon', label: 'In Progress' },
-  { id: 'redacted', label: 'Private' },
-];
+const WORK_COPY: Record<
+  LangCode,
+  {
+    archive: (n: number) => string;
+    heading: string;
+    subtitle: string;
+    filters: { id: 'all' | ProjectStatus; label: string }[];
+    searchPlaceholder: string;
+    emptyTitle: string;
+    emptyDesc: string;
+    openCase: string;
+    visit: string;
+  }
+> = {
+  en: {
+    archive: (n) => `Archive · ${n} Builds`,
+    heading: 'All Projects.',
+    subtitle: 'Web apps, hackathons, backend APIs, and AI tools pulled from GitHub.',
+    filters: [
+      { id: 'all', label: 'All' },
+      { id: 'live', label: 'Live' },
+      { id: 'soon', label: 'In Progress' },
+      { id: 'redacted', label: 'Private' },
+    ],
+    searchPlaceholder: 'Search projects, stack, year...',
+    emptyTitle: 'No matching projects.',
+    emptyDesc: 'Try a different keyword or filter.',
+    openCase: 'Open case →',
+    visit: 'Visit',
+  },
+  id: {
+    archive: (n) => `Arsip · ${n} Proyek`,
+    heading: 'Semua Proyek.',
+    subtitle: 'Web app, hackathon, API backend, dan tools AI langsung dari GitHub.',
+    filters: [
+      { id: 'all', label: 'Semua' },
+      { id: 'live', label: 'Live' },
+      { id: 'soon', label: 'Lagi Dibikin' },
+      { id: 'redacted', label: 'Privat' },
+    ],
+    searchPlaceholder: 'Cari proyek, stack, tahun...',
+    emptyTitle: 'Nggak ada proyek yang cocok.',
+    emptyDesc: 'Coba kata kunci atau filter lain.',
+    openCase: 'Lihat detail →',
+    visit: 'Buka',
+  },
+};
 
 export const WorkPage: React.FC = () => {
-  const { projects, navigate } = usePortfolio();
+  const { projects, navigate, lang } = usePortfolio();
+  const t = WORK_COPY[lang];
   const [filter, setFilter] = useState<'all' | ProjectStatus>('all');
   const [query, setQuery] = useState('');
 
@@ -37,11 +80,11 @@ export const WorkPage: React.FC = () => {
         <div className="wrap flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--muted)]">
-              Archive · {projects.length} Builds
+              {t.archive(projects.length)}
             </span>
-            <h1 className="jr-display mt-3">All Projects.</h1>
+            <h1 className="jr-display mt-3">{t.heading}</h1>
             <p className="text-[var(--muted)] mt-4 max-w-[46ch]">
-              Live web apps, hackathons, backend engines, and AI prototypes from GitHub.
+              {t.subtitle}
             </p>
           </div>
         </div>
@@ -50,7 +93,7 @@ export const WorkPage: React.FC = () => {
       <section className="py-6 border-b border-[var(--line)] sticky top-[68px] z-30 backdrop-blur-md bg-[var(--bg)]/85">
         <div className="wrap flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex gap-2 overflow-x-auto flex-nowrap sm:flex-wrap pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {STATUS_FILTERS.map((f) => (
+            {t.filters.map((f) => (
               <button
                 key={f.id}
                 type="button"
@@ -71,7 +114,7 @@ export const WorkPage: React.FC = () => {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search projects, stack, year..."
+              placeholder={t.searchPlaceholder}
               className="w-full min-h-[40px] pl-10 pr-3 rounded-lg bg-[var(--surface)] border border-[var(--line-2)] text-[var(--ink)] text-sm focus:outline-none focus:border-[var(--ink)]"
             />
           </div>
@@ -82,8 +125,8 @@ export const WorkPage: React.FC = () => {
         <div className="wrap">
           {filtered.length === 0 ? (
             <div className="jr-bento-tile p-12 text-center">
-              <p className="font-bold text-xl">No matching projects.</p>
-              <p className="text-[var(--muted)] mt-2 text-sm">Try a different keyword or filter.</p>
+              <p className="font-bold text-xl">{t.emptyTitle}</p>
+              <p className="text-[var(--muted)] mt-2 text-sm">{t.emptyDesc}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -190,7 +233,7 @@ export const WorkPage: React.FC = () => {
                         onClick={() => navigate('case', project.slug)}
                         className="link-noir text-[13px]"
                       >
-                        Open case →
+                        {t.openCase}
                       </button>
                       {project.url && (
                         <a
@@ -199,7 +242,7 @@ export const WorkPage: React.FC = () => {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] no-underline whitespace-nowrap shrink-0"
                         >
-                          <span>Visit</span>
+                          <span>{t.visit}</span>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       )}
