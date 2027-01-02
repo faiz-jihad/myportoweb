@@ -76,7 +76,6 @@ export const StudioHeader: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [soundOn, setSoundOn] = useState(true);
   const [useFallbackYt, setUseFallbackYt] = useState(false);
-  const [isPlayingLocal, setIsPlayingLocal] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [isOnline, setIsOnline] = useState<boolean>(
     typeof navigator !== 'undefined' ? navigator.onLine : true,
@@ -121,7 +120,6 @@ export const StudioHeader: React.FC = () => {
 
     if (!soundOn) {
       audio.pause();
-      setIsPlayingLocal(false);
       return;
     }
 
@@ -131,11 +129,9 @@ export const StudioHeader: React.FC = () => {
       if (promise !== undefined) {
         promise
           .then(() => {
-            setIsPlayingLocal(true);
             setAutoplayBlocked(false);
           })
           .catch(() => {
-            setIsPlayingLocal(false);
             setAutoplayBlocked(true);
           });
       }
@@ -163,7 +159,6 @@ export const StudioHeader: React.FC = () => {
       userPausedRef.current = !next;
       if (!next) {
         audioRef.current?.pause();
-        setIsPlayingLocal(false);
       }
       return next;
     });
@@ -199,13 +194,10 @@ export const StudioHeader: React.FC = () => {
           preload="auto"
           playsInline
           onPlay={() => {
-            setIsPlayingLocal(true);
             setAutoplayBlocked(false);
           }}
-          onPause={() => setIsPlayingLocal(false)}
           onError={() => {
             setUseFallbackYt(true);
-            setIsPlayingLocal(false);
           }}
         />
       )}
@@ -489,24 +481,19 @@ export const StudioHeader: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Discreet Floating Mini-Player for "Robbers — The 1975" */}
+      {/* Compact Floating Mini-Player for "Robbers — The 1975" */}
       {soundOn && (
         <aside
           aria-label="Now playing: Robbers by The 1975"
-          className="fixed bottom-3 left-3 right-3 sm:right-auto sm:bottom-4 sm:left-4 sm:w-[268px] z-[75] rounded-[14px] bg-[#161616]/95 backdrop-blur-md border border-white/15 p-3 shadow-[0_20px_50px_rgba(0,0,0,0.65)] text-white"
+          className="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 sm:w-[220px] max-w-[calc(100vw-88px)] z-[75] rounded-full bg-[#161616]/95 backdrop-blur-md border border-white/15 pl-3.5 pr-2 py-2 shadow-[0_14px_38px_rgba(0,0,0,0.55)] text-white"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/50">
-                {isPlayingLocal
-                  ? 'Playing Offline'
-                  : autoplayBlocked && !useFallbackYt
-                    ? 'Tap anywhere to play'
-                    : useFallbackYt && !isOnline
-                      ? 'Offline Audio Missing'
-                      : 'Now Playing'}
+              <div className="text-[12.5px] font-semibold truncate">
+                {autoplayBlocked && !useFallbackYt
+                  ? 'Tap to play · Robbers'
+                  : 'Robbers — The 1975'}
               </div>
-              <div className="text-[13px] font-bold truncate">Robbers — The 1975</div>
             </div>
             <div className="flex items-center gap-1 shrink-0">
               <a
