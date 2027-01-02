@@ -14,6 +14,7 @@ export type RouteName = 'home' | 'work' | 'case' | 'prd' | 'admin';
 export type DataSourceMode = 'supabase' | 'local';
 
 const PROJECTS_KEY = 'sa-noir-projects-v6';
+const PROJECTS_CACHE_KEY = 'sa-noir-projects-cache-v1';
 const SHIFT_KEY = 'sa-noir-shift-v1';
 const LANG_KEY = 'sa-noir-lang-v1';
 const PASSCODE_KEY = 'sa-noir-admin-passcode-v1';
@@ -103,13 +104,35 @@ function slugify(value: string): string {
   );
 }
 
+function loadCachedProjects(): ProjectItem[] | null {
+  try {
+    const raw = localStorage.getItem(PROJECTS_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+  } catch {
+    // Ignore storage errors
+  }
+  return null;
+}
+
+function saveCachedProjects(list: ProjectItem[]): void {
+  try {
+    localStorage.setItem(PROJECTS_CACHE_KEY, JSON.stringify(list));
+  } catch {
+    // Ignore quota errors
+  }
+}
+
 export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const dataSource: DataSourceMode = isSupabaseConfigured && supabase ? 'supabase' : 'local';
 
   const [projects, setProjects] = useState<ProjectItem[]>(() =>
-    dataSource === 'supabase' ? DEFAULT_PROJECTS : loadInitialProjects(),
+    dataSource === 'supabase' ? loadCachedProjects() || DEFAULT_PROJECTS : loadInitialProjects(),
   );
-  const [isLoadingProjects, setIsLoadingProjects] = useState<boolean>(dataSource === 'supabase');
+  const [isLoadingProjects, setIsLoadingProjects] = useState<boolean>(
+    dataSource === 'supabase' && !loadCachedProjects(),
+  );
   const [dbError, setDbError] = useState<string | null>(null);
   const [shift, setShift] = useState<ShiftMode>(loadInitialShift);
   const [lang, setLangState] = useState<LangCode>(loadInitialLang);
@@ -180,6 +203,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     if (Array.isArray(data)) {
       const mapped = (data as ProjectRow[]).map(rowToProject);
       setProjects(mapped);
+      saveCachedProjects(mapped);
     }
     setIsLoadingProjects(false);
   }, [dataSource]);

@@ -22,6 +22,8 @@ import { WorkPage } from './pages/WorkPage';
 import { CaseFilePage } from './pages/CaseFilePage';
 import { AdminPage } from './pages/AdminPage';
 import { PrdBuilderPage } from './pages/PrdBuilderPage';
+import ColorBends from './components/ColorBends/ColorBends';
+import { FloatingAiChat } from './components/FloatingAiChat';
 
 const HomePage: React.FC = () => {
   const { lang } = usePortfolio();
@@ -85,19 +87,44 @@ const ScrollProgressHairline: React.FC = () => {
 };
 
 const AppShell: React.FC = () => {
-  const { route, activeSlug, prefersReducedMotion } = usePortfolio();
+  const { route, activeSlug, prefersReducedMotion, shift } = usePortfolio();
   const routeKey = route === 'case' ? `case-${activeSlug}` : route;
+  const showColorBends = !prefersReducedMotion && route !== 'admin';
 
   // Enable Lenis smooth scrolling synced with GSAP ScrollTrigger on portfolio views
   useLenis(route !== 'admin');
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] relative">
+      {showColorBends && (
+        <div
+          aria-hidden="true"
+          className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-500 ${
+            shift === 'day' ? 'opacity-[0.18]' : 'opacity-[0.38]'
+          }`}
+        >
+          <ColorBends
+            colors={['#ff5c7a', '#8a5cff', '#00ffd1']}
+            rotation={90}
+            speed={0.2}
+            scale={1}
+            frequency={1}
+            warpStrength={1}
+            mouseInfluence={1}
+            noise={0.12}
+            parallax={0.5}
+            iterations={1}
+            intensity={1.5}
+            bandWidth={6}
+            transparent
+          />
+        </div>
+      )}
       <WelcomeSplash />
       <div className="studio-grain" aria-hidden="true" />
       {!prefersReducedMotion && route !== 'admin' && <ScrollProgressHairline />}
       <StudioHeader />
-      <main id="main">
+      <main id="main" className="relative z-10">
         {prefersReducedMotion ? (
           <div key={routeKey}>
             {route === 'home' && <HomePage />}
@@ -121,6 +148,7 @@ const AppShell: React.FC = () => {
           </motion.div>
         )}
       </main>
+      <FloatingAiChat />
     </div>
   );
 };

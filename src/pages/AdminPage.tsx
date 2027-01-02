@@ -23,6 +23,7 @@ import type { ProjectItem, ProjectStatus } from '../data/projects';
 import { uploadProjectImage } from '../lib/supabase';
 import { ProjectMockup } from '../components/ProjectMockup';
 import { InkWipe } from '../components/NoirMotion';
+import { AdminKnowledgePanel } from '../components/AdminKnowledgePanel';
 
 type EditorDraft = Omit<ProjectItem, 'id'> & { id?: string };
 
@@ -92,6 +93,7 @@ export const AdminPage: React.FC = () => {
   const [authBusy, setAuthBusy] = useState(false);
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ProjectStatus>('all');
+  const [adminTab, setAdminTab] = useState<'projects' | 'knowledge'>('knowledge');
   const [editorOpen, setEditorOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
@@ -501,8 +503,40 @@ export const AdminPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Toolbar */}
-      <div className="wrap pt-8 space-y-6">
+      {/* Admin Tab Switcher: AI Knowledge | Projects */}
+      <div className="wrap pt-6">
+        <div className="inline-flex rounded-xl border border-[var(--line-2)] p-1 gap-1">
+          <button
+            type="button"
+            onClick={() => setAdminTab('knowledge')}
+            className={`h-9 px-4 rounded-lg text-xs font-bold border-0 cursor-pointer transition-colors ${
+              adminTab === 'knowledge'
+                ? 'bg-[var(--ink)] text-[var(--bg)]'
+                : 'bg-transparent text-[var(--muted)] hover:text-[var(--ink)]'
+            }`}
+          >
+            AI Knowledge Base
+          </button>
+          <button
+            type="button"
+            onClick={() => setAdminTab('projects')}
+            className={`h-9 px-4 rounded-lg text-xs font-bold border-0 cursor-pointer transition-colors ${
+              adminTab === 'projects'
+                ? 'bg-[var(--ink)] text-[var(--bg)]'
+                : 'bg-transparent text-[var(--muted)] hover:text-[var(--ink)]'
+            }`}
+          >
+            Projects ({projects.length})
+          </button>
+        </div>
+      </div>
+
+      {adminTab === 'knowledge' ? (
+        <div className="wrap pt-6">
+          <AdminKnowledgePanel />
+        </div>
+      ) : (
+        <div className="wrap pt-8 space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {(['all', 'live', 'soon', 'redacted'] as const).map((st) => (
@@ -761,6 +795,7 @@ export const AdminPage: React.FC = () => {
           )}
         </div>
       </div>
+      )}
 
       {/* Add / Edit Modal */}
       {editorOpen && (

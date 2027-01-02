@@ -3,20 +3,30 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowLeft,
+  Building2,
+  CalendarClock,
   Check,
   CheckCircle2,
   ChevronLeft,
+  Clock,
   Code2,
   Copy,
   Download,
   Eye,
   FileText,
+  HelpCircle,
+  Layers,
+  Link2,
   Loader2,
   Mail,
+  MessageCircle,
   Moon,
+  Rocket,
   Send,
   ShieldCheck,
   Sun,
+  Wallet,
+  Zap,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { OWNER } from '../data/projects';
@@ -38,6 +48,23 @@ type SendState =
   | { status: 'success'; submittedAt: string }
   | { status: 'error'; message: string; isNotConfigured?: boolean };
 
+const TIMELINE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  urgent: Zap,
+  normal: CalendarClock,
+  flexible: Clock,
+  unsure: HelpCircle,
+};
+
+const BUDGET_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  'under-5m': Wallet,
+  '5m-15m': Layers,
+  '15m-30m': Rocket,
+  'above-30m': Building2,
+  discuss: MessageCircle,
+};
+
+const DRAFT_KEY = 'fa-prd-draft-v1';
+
 const ValidCheck: React.FC<{ show: boolean }> = ({ show }) =>
   show ? (
     <Check
@@ -53,12 +80,42 @@ export const PrdBuilderPage: React.FC = () => {
 
   const [step, setStep] = useState<number>(1);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [form, setForm] = useState<PrdFormData>(INITIAL_PRD_DATA);
+  const [form, setForm] = useState<PrdFormData>(() => {
+    try {
+      const saved = localStorage.getItem(DRAFT_KEY);
+      if (saved) return { ...INITIAL_PRD_DATA, ...JSON.parse(saved) };
+    } catch {
+      // Ignore storage errors
+    }
+    return INITIAL_PRD_DATA;
+  });
+  const [draftSavedAt, setDraftSavedAt] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [previewTab, setPreviewTab] = useState<'formatted' | 'markdown'>('formatted');
   const [copied, setCopied] = useState(false);
   const [sendState, setSendState] = useState<SendState>({ status: 'idle' });
   const prevStepRef = useRef<number>(1);
+
+  // Auto-save draft so clients never lose progress on refresh
+  useEffect(() => {
+    if (sendState.status === 'success') return;
+    const hasContent =
+      form.clientName ||
+      form.clientEmail ||
+      form.projectName ||
+      form.problemDescription ||
+      form.services.length > 0 ||
+      form.features.length > 0;
+    if (!hasContent) return;
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(form));
+      setDraftSavedAt(true);
+      const t = window.setTimeout(() => setDraftSavedAt(false), 1400);
+      return () => window.clearTimeout(t);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [form, sendState.status]);
 
   // Play success chime when entering Step 5 (brief ready to review & send)
   useEffect(() => {
@@ -81,6 +138,22 @@ export const PrdBuilderPage: React.FC = () => {
     : copy.sideNotChosen;
 
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.clientEmail.trim());
+
+  // Dynamic real completion percentage based on filled fields
+  const completionPct = useMemo(() => {
+    const checks = [
+      form.clientName.trim().length >= 2,
+      isEmailValid,
+      form.clientWhatsapp.trim().length >= 8,
+      form.projectName.trim().length >= 3,
+      form.problemDescription.trim().length >= 15,
+      form.services.length > 0,
+      Boolean(form.timeline),
+      Boolean(form.budget),
+    ];
+    const doneCount = checks.filter(Boolean).length;
+    return Math.round((doneCount / checks.length) * 100);
+  }, [form, isEmailValid]);
 
   const updateField = <K extends keyof PrdFormData>(key: K, value: PrdFormData[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -183,19 +256,62 @@ export const PrdBuilderPage: React.FC = () => {
 
   const handleSendPrd = async () => {
     const nowLabel = formatIndonesianTimestamp();
-    const fullMarkdown = generatePrdMarkdown(form, nowLabel);
-    const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+    setSendState({ status: 'sending' });
 
+    // 1. Try custom HTML email endpoint (/api/send-prd via Gmail SMTP on Vercel)
+    try {
+      const apiRes = await fetch('/api/send-prd', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...form,
+          submittedAt: nowLabel,
+        }),
+      });
+      if (apiRes.ok) {
+        const apiData = await apiRes.json().catch(() => ({}));
+        if (apiData?.ok) {
+          setSendState({ status: 'success', submittedAt: nowLabel });
+          playSuccessChime();
+          return;
+        }
+      }
+    } catch {
+      // Fall through cleanly to Web3Forms / mailto fallback when running on static localhost
+    }
+
+    // 2. Fallback: Web3Forms (works directly from localhost & static hosts)
+    const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
     if (!web3Key) {
-      // Zero-error fallback: open prefilled mailto draft immediately so client never hits a dead server error
       const mailUrl = buildMailtoFallbackUrl(form, OWNER.email);
       window.open(mailUrl, '_self');
       setSendState({ status: 'success', submittedAt: nowLabel });
+      try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       playSuccessChime();
       return;
     }
 
-    setSendState({ status: 'sending' });
+    const cleanSummaryLines = [
+      `PROJECT BRIEF — ${form.projectName.trim()}`,
+      `Dikirim: ${nowLabel} WIB`,
+      ``,
+      `KONTAK KLIEN`,
+      `Nama / Usaha : ${form.clientName.trim()}`,
+      `Email        : ${form.clientEmail.trim()}`,
+      `WhatsApp     : ${form.clientWhatsapp.trim()}`,
+      ``,
+      `KEBUTUHAN PROYEK`,
+      `Layanan      : ${serviceLabels.join(', ') || '-'}`,
+      `Fitur Utama  : ${featureLabels.length > 0 ? featureLabels.join(', ') : '-'}`,
+      ...(form.customFeatures.trim() ? [`Tambahan     : ${form.customFeatures.trim()}`] : []),
+      `Target Waktu : ${timelineLabel}`,
+      `Budget       : ${budgetLabel}`,
+      ...(form.referenceUrl.trim() ? [`Referensi    : ${form.referenceUrl.trim()}`] : []),
+      ``,
+      `MASALAH / TUJUAN`,
+      form.problemDescription.trim(),
+    ].join('\n');
+
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -206,21 +322,19 @@ export const PrdBuilderPage: React.FC = () => {
         body: JSON.stringify({
           access_key: web3Key,
           subject: `[Proyek Baru] ${form.projectName.trim()} — ${form.clientName.trim()}`,
-          from_name: form.clientName.trim(),
+          from_name: `${form.clientName.trim()} (via Portfolio)`,
           replyto: form.clientEmail.trim(),
-          'Nama / Usaha': form.clientName.trim(),
-          'Email Klien': form.clientEmail.trim(),
-          'WhatsApp Klien': form.clientWhatsapp.trim(),
-          'Nama Proyek': form.projectName.trim(),
-          'Masalah / Kebutuhan': form.problemDescription.trim(),
-          'Layanan Dipilih': serviceLabels.join(', ') || '-',
-          'Fitur Utama': featureLabels.join(', ') || '-',
-          'Permintaan Lain': form.customFeatures.trim() || '-',
-          'Target Waktu': timelineLabel,
-          'Estimasi Budget': budgetLabel,
-          'Referensi': form.referenceUrl.trim() || '-',
-          'Waktu Kirim': `${nowLabel} WIB`,
-          message: fullMarkdown,
+          Proyek: form.projectName.trim(),
+          Klien: form.clientName.trim(),
+          Email: form.clientEmail.trim(),
+          WhatsApp: form.clientWhatsapp.trim(),
+          Layanan: serviceLabels.join(', ') || '-',
+          Fitur: featureLabels.length > 0 ? featureLabels.join(', ') : '-',
+          ...(form.customFeatures.trim() ? { Tambahan: form.customFeatures.trim() } : {}),
+          Target_Waktu: timelineLabel,
+          Budget: budgetLabel,
+          ...(form.referenceUrl.trim() ? { Referensi: form.referenceUrl.trim() } : {}),
+          Ringkasan: cleanSummaryLines,
         }),
       });
       const payload = await res.json().catch(() => ({}));
@@ -233,6 +347,7 @@ export const PrdBuilderPage: React.FC = () => {
         return;
       }
       setSendState({ status: 'success', submittedAt: nowLabel });
+      try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       playSuccessChime();
     } catch {
       setSendState({
@@ -245,6 +360,7 @@ export const PrdBuilderPage: React.FC = () => {
 
   const handleReset = () => {
     setForm(INITIAL_PRD_DATA);
+    try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
     setSendState({ status: 'idle' });
     setErrorMsg(null);
     setDirection(-1);
@@ -252,18 +368,18 @@ export const PrdBuilderPage: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
-  const canvasCls = isDay ? 'bg-[#FFFFFF] text-[#111111]' : 'bg-[#0B0B0C] text-[#F4F4F5]';
+  const canvasCls = isDay ? 'bg-[#FFFFFF]/65 text-[#111111]' : 'bg-transparent text-[#F4F4F5]';
   const cardCls = isDay
-    ? 'bg-[#FFFFFF] border-[#E5E5E5] text-[#111111]'
-    : 'bg-[#121214] border-[#26262A] text-[#F4F4F5]';
+    ? 'bg-[#FFFFFF]/90 backdrop-blur-md border-[#E5E5E5] text-[#111111]'
+    : 'bg-[#121214]/88 backdrop-blur-md border-[#26262A] text-[#F4F4F5]';
   const cardFootCls = isDay
     ? 'bg-[#F5F5F5] border-t border-[#E5E5E5]'
     : 'bg-[#18181B] border-t border-[#26262A]';
   const borderCls = isDay ? 'border-[#E5E5E5]' : 'border-[#26262A]';
   const mutedCls = isDay ? 'text-[#5C5C63]' : 'text-[#A1A1AA]';
   const inputWrapCls = isDay
-    ? 'bg-[#FFFFFF] border-[#D4D4D4] focus-within:border-[#111111]'
-    : 'bg-[#141416] border-[#303036] focus-within:border-[#FAFAFA]';
+    ? 'bg-[#FFFFFF]/85 border-[#D4D4D4] focus-within:border-[#111111]'
+    : 'bg-[#141416]/85 backdrop-blur-sm border-[#303036] focus-within:border-[#FAFAFA]';
   const inputElCls = isDay
     ? 'text-[#111111] placeholder:text-[#9CA3AF]'
     : 'text-[#FAFAFA] placeholder:text-[#66666E]';
@@ -285,46 +401,66 @@ export const PrdBuilderPage: React.FC = () => {
 
   return (
     <section id="prd-builder" className={`min-h-screen pt-[68px] pb-24 transition-colors ${canvasCls}`}>
-      {/* Centered Horizontal Numbered Stepper Bar */}
+      {/* Centered Horizontal Connected Stepper Bar */}
       <div className={`border-b ${borderCls}`}>
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
-          <div className="flex-1 flex items-center justify-start sm:justify-center gap-3 sm:gap-7 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {copy.steps.map((s) => {
+          <div className="flex-1 flex items-center justify-between max-w-[780px] mx-auto min-w-0">
+            {copy.steps.map((s, idx) => {
               const isActive = s.id === step;
               const isDone = s.id < step;
-              const highlighted = isActive || isDone;
+              const lineFilled = s.id < step;
+              const isLast = idx === copy.steps.length - 1;
               return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => jumpToStep(s.id)}
-                  className="inline-flex items-center gap-2 bg-transparent border-0 p-0 cursor-pointer whitespace-nowrap shrink-0 group"
-                >
-                  <span
-                    className={`w-7 h-7 rounded-full grid place-items-center text-[12px] font-bold transition-colors ${
-                      highlighted
-                        ? isDay
-                          ? 'bg-[#111111] text-[#FFFFFF]'
-                          : 'bg-[#FAFAFA] text-[#09090B]'
-                        : isDay
-                          ? 'bg-[#E5E5E5] text-[#737373]'
-                          : 'bg-[#26262A] text-[#71717A]'
-                    }`}
+                <React.Fragment key={s.id}>
+                  <button
+                    type="button"
+                    onClick={() => jumpToStep(s.id)}
+                    className="inline-flex items-center gap-2 sm:gap-2.5 bg-transparent border-0 p-0 cursor-pointer whitespace-nowrap shrink-0 group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00AA6C] rounded-full"
                   >
-                    {isDone ? <Check className="w-3.5 h-3.5" /> : s.id}
-                  </span>
-                  <span
-                    className={`text-[13px] transition-colors ${
-                      isActive
-                        ? 'font-bold underline underline-offset-4'
-                        : isDone
-                          ? 'font-semibold underline underline-offset-4 opacity-85'
-                          : `font-medium ${mutedCls}`
-                    }`}
-                  >
-                    {s.short}
-                  </span>
-                </button>
+                    <span
+                      className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full grid place-items-center text-[12px] font-bold transition-all duration-300 ${
+                        isDone
+                          ? 'bg-[#00AA6C] text-white'
+                          : isActive
+                            ? isDay
+                              ? 'bg-[#111111] text-[#FFFFFF] ring-4 ring-[#00AA6C]/20'
+                              : 'bg-[#FAFAFA] text-[#09090B] ring-4 ring-[#00AA6C]/25'
+                            : isDay
+                              ? 'bg-transparent border border-[#D4D4D4] text-[#8A8A91] group-hover:border-[#111]'
+                              : 'bg-transparent border border-[#323238] text-[#71717A] group-hover:border-white/50'
+                      }`}
+                    >
+                      {isDone ? <Check className="w-3.5 h-3.5" /> : s.id}
+                    </span>
+                    <span
+                      className={`hidden sm:inline text-[13px] transition-colors ${
+                        isActive
+                          ? 'font-bold'
+                          : isDone
+                            ? 'font-semibold text-[#00AA6C]'
+                            : `font-medium ${mutedCls} group-hover:opacity-100`
+                      }`}
+                    >
+                      {s.short}
+                    </span>
+                  </button>
+
+                  {!isLast && (
+                    <div
+                      aria-hidden="true"
+                      className={`flex-1 h-[2px] mx-1.5 sm:mx-3 rounded-full overflow-hidden min-w-[12px] ${
+                        isDay ? 'bg-[#E5E5E5]' : 'bg-[#26262A]'
+                      }`}
+                    >
+                      <motion.div
+                        className="h-full w-full bg-[#00AA6C] origin-left"
+                        initial={false}
+                        animate={{ scaleX: lineFilled ? 1 : 0 }}
+                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    </div>
+                  )}
+                </React.Fragment>
               );
             })}
           </div>
@@ -338,12 +474,23 @@ export const PrdBuilderPage: React.FC = () => {
             {isDay ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
           </button>
         </div>
+
+        {/* Mobile active step label under the symmetrical dot-and-line bar */}
+        <div className={`sm:hidden px-4 pb-3 -mt-1 text-center text-[12px] font-medium ${mutedCls}`}>
+          <span className="font-mono text-[#00AA6C] font-semibold">
+            {step}/{copy.steps.length}
+          </span>
+          <span className="mx-1.5 opacity-50">·</span>
+          <span className={isDay ? 'text-[#111] font-semibold' : 'text-white font-semibold'}>
+            {copy.steps[step - 1].short}
+          </span>
+        </div>
       </div>
 
       {/* Main Content Container */}
       <div className="max-w-[1120px] mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
-        {/* Subtle Breadcrumb Back Link */}
-        <div className="mb-6">
+        {/* Subtle Breadcrumb Back Link + Auto-save indicator */}
+        <div className="mb-6 flex items-center justify-between gap-3">
           {step === 1 ? (
             <button
               type="button"
@@ -363,6 +510,14 @@ export const PrdBuilderPage: React.FC = () => {
               <span>{copy.steps[step - 2].short}</span>
             </button>
           )}
+          <span
+            aria-live="polite"
+            className={`text-[11px] font-mono transition-opacity duration-300 ${
+              draftSavedAt ? 'opacity-90 text-[#00AA6C]' : 'opacity-0'
+            }`}
+          >
+            {lang === 'id' ? 'Draf tersimpan otomatis' : 'Draft saved'}
+          </span>
         </div>
 
         {/* 2-Column Checkout Split Layout */}
@@ -625,27 +780,62 @@ export const PrdBuilderPage: React.FC = () => {
 
                     {/* STEP 4 */}
                     {step === 4 && (
-                      <div className="space-y-6">
+                      <div className="space-y-7">
                         <div>
-                          <span className="block text-[13px] font-bold mb-2.5">
-                            {copy.timelineLabel} <span className="text-[#E11D48]">*</span>
-                          </span>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <div className="flex items-center gap-2 mb-3">
+                            <Clock className="w-4 h-4 text-[#00AA6C]" />
+                            <span className="text-[13.5px] font-bold">
+                              {copy.timelineLabel} <span className="text-[#E11D48]">*</span>
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {copy.timelines.map((opt) => {
                               const selected = form.timeline === opt.id;
+                              const Icon = TIMELINE_ICONS[opt.id] || Clock;
+                              const isRecommended = opt.id === 'normal';
                               return (
                                 <button
                                   key={opt.id}
                                   type="button"
                                   onClick={() => updateField('timeline', opt.id)}
                                   aria-pressed={selected}
-                                  className={`text-left p-3.5 rounded-xl border cursor-pointer transition-all ${
-                                    selected ? chipActiveCls : chipIdleCls
+                                  className={`group text-left p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3.5 ${
+                                    selected
+                                      ? isDay
+                                        ? 'bg-[#00AA6C]/[0.07] border-[#00AA6C] text-[#111]'
+                                        : 'bg-[#00AA6C]/[0.12] border-[#00AA6C] text-[#FAFAFA]'
+                                      : chipIdleCls
                                   }`}
                                 >
-                                  <span className="block text-[14px] font-semibold">{opt.label}</span>
-                                  <span className={`block text-[12px] mt-0.5 ${selected ? 'opacity-80' : mutedCls}`}>
-                                    {opt.description}
+                                  <span
+                                    className={`w-10 h-10 rounded-xl grid place-items-center shrink-0 transition-colors ${
+                                      selected
+                                        ? 'bg-[#00AA6C] text-white'
+                                        : isDay
+                                          ? 'bg-black/[0.05] text-[#111] group-hover:bg-black/[0.09]'
+                                          : 'bg-white/[0.07] text-white/85 group-hover:bg-white/[0.12]'
+                                    }`}
+                                  >
+                                    <Icon className="w-4 h-4" />
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <span className="flex items-center justify-between gap-2">
+                                      <span className="text-[14.5px] font-bold leading-snug">
+                                        {opt.label}
+                                      </span>
+                                      {selected ? (
+                                        <span className="w-5 h-5 rounded-full bg-[#00AA6C] text-white grid place-items-center shrink-0">
+                                          <Check className="w-3 h-3" />
+                                        </span>
+                                      ) : isRecommended ? (
+                                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#00AA6C]/15 text-[#00AA6C] shrink-0">
+                                          {lang === 'id' ? 'Ideal' : 'Popular'}
+                                        </span>
+                                      ) : null}
+                                    </span>
+                                    <span className={`block text-[12.5px] mt-1 leading-snug ${mutedCls}`}>
+                                      {opt.description}
+                                    </span>
                                   </span>
                                 </button>
                               );
@@ -654,25 +844,58 @@ export const PrdBuilderPage: React.FC = () => {
                         </div>
 
                         <div>
-                          <span className="block text-[13px] font-bold mb-2.5">
-                            {copy.budgetLabel} <span className="text-[#E11D48]">*</span>
-                          </span>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <div className="flex items-center gap-2 mb-3">
+                            <Wallet className="w-4 h-4 text-[#00AA6C]" />
+                            <span className="text-[13.5px] font-bold">
+                              {copy.budgetLabel} <span className="text-[#E11D48]">*</span>
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {copy.budgets.map((opt) => {
                               const selected = form.budget === opt.id;
+                              const Icon = BUDGET_ICONS[opt.id] || Wallet;
+                              const isWide = opt.id === 'discuss';
                               return (
                                 <button
                                   key={opt.id}
                                   type="button"
                                   onClick={() => updateField('budget', opt.id)}
                                   aria-pressed={selected}
-                                  className={`text-left p-3.5 rounded-xl border cursor-pointer transition-all ${
-                                    selected ? chipActiveCls : chipIdleCls
+                                  className={`group text-left p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3.5 ${
+                                    isWide ? 'sm:col-span-2' : ''
+                                  } ${
+                                    selected
+                                      ? isDay
+                                        ? 'bg-[#00AA6C]/[0.07] border-[#00AA6C] text-[#111]'
+                                        : 'bg-[#00AA6C]/[0.12] border-[#00AA6C] text-[#FAFAFA]'
+                                      : chipIdleCls
                                   }`}
                                 >
-                                  <span className="block text-[14px] font-semibold">{opt.label}</span>
-                                  <span className={`block text-[12px] mt-0.5 ${selected ? 'opacity-80' : mutedCls}`}>
-                                    {opt.description}
+                                  <span
+                                    className={`w-10 h-10 rounded-xl grid place-items-center shrink-0 transition-colors ${
+                                      selected
+                                        ? 'bg-[#00AA6C] text-white'
+                                        : isDay
+                                          ? 'bg-black/[0.05] text-[#111] group-hover:bg-black/[0.09]'
+                                          : 'bg-white/[0.07] text-white/85 group-hover:bg-white/[0.12]'
+                                    }`}
+                                  >
+                                    <Icon className="w-4 h-4" />
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <span className="flex items-center justify-between gap-2">
+                                      <span className="text-[14.5px] font-bold leading-snug">
+                                        {opt.label}
+                                      </span>
+                                      {selected && (
+                                        <span className="w-5 h-5 rounded-full bg-[#00AA6C] text-white grid place-items-center shrink-0">
+                                          <Check className="w-3 h-3" />
+                                        </span>
+                                      )}
+                                    </span>
+                                    <span className={`block text-[12.5px] mt-1 leading-snug ${mutedCls}`}>
+                                      {opt.description}
+                                    </span>
                                   </span>
                                 </button>
                               );
@@ -681,10 +904,11 @@ export const PrdBuilderPage: React.FC = () => {
                         </div>
 
                         <label className="block">
-                          <span className="block text-[12.5px] font-semibold mb-1.5">
+                          <span className="block text-[13px] font-semibold mb-2">
                             {copy.refLabel}
                           </span>
-                          <div className={`h-12 px-3.5 rounded-lg border flex items-center gap-2 transition-colors ${inputWrapCls}`}>
+                          <div className={`h-12 px-3.5 rounded-xl border flex items-center gap-2.5 transition-colors ${inputWrapCls}`}>
+                            <Link2 className={`w-4 h-4 shrink-0 ${mutedCls}`} />
                             <input
                               type="text"
                               value={form.referenceUrl}
@@ -899,26 +1123,27 @@ export const PrdBuilderPage: React.FC = () => {
                     <h2 className="text-[17px] font-bold leading-snug tracking-[-0.015em] m-0">
                       {form.projectName.trim() || copy.sideDefaultProject}
                     </h2>
-                    <div className="flex items-center gap-1.5 mt-1.5">
-                      <span className="inline-flex gap-0.5" aria-hidden="true">
-                        {[1, 2, 3, 4, 5].map((dot) => (
-                          <span
-                            key={dot}
-                            className={`w-2.5 h-2.5 rounded-full ${
-                              dot <= step
-                                ? 'bg-[#00AA6C]'
-                                : isDay
-                                  ? 'bg-[#E5E5E5]'
-                                  : 'bg-[#2C2C32]'
-                            }`}
-                          />
-                        ))}
-                      </span>
-                      <span className={`text-[11.5px] font-medium ${mutedCls}`}>
-                        Step {step} / {copy.steps.length}
-                      </span>
+                    <div className="mt-2">
+                      <div className="flex items-center justify-between text-[11px] font-mono mb-1">
+                        <span className={mutedCls}>
+                          {lang === 'id' ? 'Kelengkapan' : 'Progress'}
+                        </span>
+                        <span className="font-bold text-[#00AA6C]">{completionPct}%</span>
+                      </div>
+                      <div
+                        className={`h-1.5 w-full rounded-full overflow-hidden ${
+                          isDay ? 'bg-[#E5E5E5]' : 'bg-[#26262A]'
+                        }`}
+                      >
+                        <motion.div
+                          className="h-full rounded-full bg-[#00AA6C] origin-left"
+                          initial={false}
+                          animate={{ scaleX: completionPct / 100 }}
+                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        />
+                      </div>
                     </div>
-                    <p className={`text-[12.5px] mt-1.5 m-0 ${mutedCls}`}>
+                    <p className={`text-[12.5px] mt-2 m-0 ${mutedCls}`}>
                       {copy.sideBy}{' '}
                       <span className="underline">
                         {form.clientName.trim() || copy.sideDefaultClient}
@@ -941,6 +1166,24 @@ export const PrdBuilderPage: React.FC = () => {
                         : copy.sideNotChosen}
                     </span>
                   </div>
+                  {serviceLabels.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-0.5">
+                      {serviceLabels.map((lbl) => (
+                        <motion.span
+                          key={lbl}
+                          initial={{ opacity: 0, scale: 0.9 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${
+                            isDay
+                              ? 'bg-[#00AA6C]/10 border-[#00AA6C]/25 text-[#046C4E]'
+                              : 'bg-[#00AA6C]/15 border-[#00AA6C]/30 text-[#6EE7B7]'
+                          }`}
+                        >
+                          {lbl}
+                        </motion.span>
+                      ))}
+                    </div>
+                  )}
                   <div className="flex items-start justify-between gap-4">
                     <span className={mutedCls}>{copy.sideFeatures}</span>
                     <span className="font-semibold text-right">
