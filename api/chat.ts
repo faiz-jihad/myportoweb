@@ -9,11 +9,7 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { generateWithFallback, isRedisConfigured, redisCmd } from '../lib/ai/fallback.js';
-import {
-  DEFAULT_PORTFOLIO_KNOWLEDGE,
-  selectRelevantKnowledge,
-  type KnowledgeEntry,
-} from '../lib/ai/knowledge-retrieval.js';
+import { selectRelevantKnowledge, type KnowledgeEntry } from '../lib/ai/knowledge-retrieval.js';
 import { buildPortfolioSystemPrompt } from '../lib/ai/prompts.js';
 import { AiProviderError } from '../lib/ai/provider.js';
 
@@ -95,7 +91,7 @@ async function loadActiveKnowledge(): Promise<KnowledgeEntry[]> {
 
   const sbUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
   const sbKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
-  if (!sbUrl || !sbKey) return DEFAULT_PORTFOLIO_KNOWLEDGE;
+  if (!sbUrl || !sbKey) return [];
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5000);
@@ -105,13 +101,13 @@ async function loadActiveKnowledge(): Promise<KnowledgeEntry[]> {
       headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` },
       signal: controller.signal,
     });
-    if (!res.ok) return DEFAULT_PORTFOLIO_KNOWLEDGE;
+    if (!res.ok) return [];
     const rows = await res.json();
-    if (!Array.isArray(rows) || rows.length === 0) return DEFAULT_PORTFOLIO_KNOWLEDGE;
+    if (!Array.isArray(rows)) return [];
     await redisCmd(['SET', KNOWLEDGE_CACHE_KEY, JSON.stringify(rows), 'EX', KNOWLEDGE_CACHE_TTL_SEC]);
     return rows;
   } catch {
-    return DEFAULT_PORTFOLIO_KNOWLEDGE;
+    return [];
   } finally {
     clearTimeout(timer);
   }

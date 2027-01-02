@@ -8,85 +8,6 @@ export interface KnowledgeEntry {
 
 const MAX_CONTEXT_CHARS = 2800;
 
-/**
- * Verified baseline knowledge used when Supabase `ai_knowledge` is empty or unreachable.
- * As soon as Supabase returns active rows (managed from #/admin), those rows take priority.
- */
-export const DEFAULT_PORTFOLIO_KNOWLEDGE: KnowledgeEntry[] = [
-  {
-    id: 'def-profil',
-    title: 'Profil Singkat Faiz',
-    category: 'Profil',
-    content:
-      'Faiz Jihad Al Baihaqi adalah mahasiswa Teknik Informatika di Politeknik Negeri Indramayu (Polindra) yang fokus pada Backend API (FastAPI, Laravel), aplikasi Web (React, TypeScript), Mobile (Flutter), dan tools AI/RAG. Berbasis di Indramayu, Indonesia.',
-    is_active: true,
-  },
-  {
-    id: 'def-edu',
-    title: 'Pendidikan',
-    category: 'Pendidikan',
-    content:
-      'Mahasiswa Teknik Informatika di Politeknik Negeri Indramayu (Polindra), angkatan 2024–2026.',
-    is_active: true,
-  },
-  {
-    id: 'def-skills',
-    title: 'Tech Stack Utama',
-    category: 'Skills',
-    content:
-      'Backend: FastAPI (Python), Laravel (PHP), REST API, PostgreSQL, Supabase. Frontend: React, TypeScript, Vite, Tailwind CSS. Mobile: Flutter (Android/iOS). DevOps: Docker, Git, GitHub (47+ repo publik), Vercel. AI: RAG workflows, chatbot dokumen, integrasi LLM, computer vision.',
-    is_active: true,
-  },
-  {
-    id: 'def-exp',
-    title: 'Pengalaman Magang & Kampus (Internship & Experience)',
-    category: 'Experience',
-    content:
-      'Magang 6 bulan (01 Juli – 12 Desember 2026) sebagai Backend / Full-Stack Developer di IT Solution Yogyakarta: mengerjakan REST API, database, Docker, SIMPAD, Casablanca Lilrijal, Tobacco Factory ERP, dan Rute Kita. Aktif sebagai Google Student Ambassador 2026 dan anggota GDG Polindra. Sebelumnya Head of Media Branding di Forum OSIS Jawa Barat.',
-    is_active: true,
-  },
-  {
-    id: 'def-proj-web',
-    title: 'Proyek Web & Klien (GitHub)',
-    category: 'Projects',
-    content:
-      'Kost H Royani (Indramayu, React 19 + Tailwind v4, SEO/GEO/AEO), BSQ ALL-FIVE (portal tim basket Cirebon dengan 3D & ticketing), DVDs Zone UK (toko online klien Inggris, Supabase & Stripe), SIMPAD (sistem sekolah Laravel + Filament v3), BUMDES & CPO Sport (marketplace & booking lapangan), Campus Expo 2026.',
-    is_active: true,
-  },
-  {
-    id: 'def-proj-ai',
-    title: 'Proyek AI & Hackathon (GitHub)',
-    category: 'Projects',
-    content:
-      'AURA-JKN (deteksi anti-fraud berbasis graph Hetero R-GCN/GraphSAGE + LLM), MAGMA API Hack ESDM (aplikasi IMAS, Nuxt & MAGMA API), Seed AI ITB (deteksi penyakit tanaman), P.A.D.I. KMIPN VIII 2026 (smart farming, Juara 2 Poster), RETIVA UGM JOINTS (peringkat 11), TEMAN DAFTAR (Sinarmas x Meta).',
-    is_active: true,
-  },
-  {
-    id: 'def-ach',
-    title: 'Pencapaian & 10 Sertifikasi LinkedIn',
-    category: 'Achievements',
-    content:
-      '10 sertifikat LinkedIn: MAGMA Indonesia API Hack 2026 Youth Innovator (ESDM RI), Industrial Internship Full-Stack Dev (IT Solution Yogyakarta), 2nd Place KMIPN VIII 2026 (PNUP), Google Student Ambassador Programme, IBM AI Ethics, IBM Intro to Generative AI, CODEPOLITAN Generatif AI, UGM JOINTS Hackathon 11th standings, Kolokium PSDMBP 2026, Hafiz Certificate 15 Juz.',
-    is_active: true,
-  },
-  {
-    id: 'def-order',
-    title: 'Cara Order Jasa & Estimasi Budget',
-    category: 'FAQ',
-    content:
-      'Klik tombol "Mulai Proyek" / "Start Project", lalu isi 5 pertanyaan singkat (kontak, kebutuhan, fitur, waktu, kisaran biaya). Faiz membalas dalam 1x24 jam lewat email untuk diskusi akhir. Kisaran umum: di bawah Rp5 jt (sederhana), Rp5–15 jt (web dinamis/v1), Rp15–30 jt (web app/AI), di atas Rp30 jt (sistem besar), atau diskusi dulu.',
-    is_active: true,
-  },
-  {
-    id: 'def-contact',
-    title: 'Kontak',
-    category: 'Contact',
-    content:
-      'Email: faizalba74@gmail.com. GitHub: https://github.com/faiz-jihad. LinkedIn: https://www.linkedin.com/in/faiz-jihad-al-baihaqi-08a947321/.',
-    is_active: true,
-  },
-];
-
 const SYNONYM_MAP: Record<string, string[]> = {
   siapa: ['profil', 'faiz'],
   who: ['profil', 'faiz'],
@@ -168,8 +89,8 @@ function expandTokens(query: string): string[] {
 }
 
 /**
- * Lightweight selective retrieval with ID/EN synonym + prefix matching.
- * Falls back to core overview items so the AI always has grounded facts.
+ * Pure DB-driven selective retrieval with ID/EN synonym + prefix matching.
+ * Zero hardcoded knowledge rows: if Supabase has no active rows, returns [].
  */
 export function selectRelevantKnowledge(
   query: string,
