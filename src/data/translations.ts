@@ -87,7 +87,7 @@ export const TRANSLATIONS: Record<LangCode, SiteTranslations> = {
       mobileSubtitle:
         'Faiz Jihad Al Baihaqi. FastAPI, Laravel, Flutter, and AI tools built in Indramayu.',
       primaryCta: 'See work',
-      secondaryCta: 'Email me',
+      secondaryCta: 'Contact Faiz',
       cardLeftTitle1: '47+ public',
       cardLeftTitle2: 'repos on GitHub.',
       cardLeftDesc1: 'APIs, web apps,',
@@ -178,7 +178,7 @@ export const TRANSLATIONS: Record<LangCode, SiteTranslations> = {
       mobileSubtitle:
         'Faiz Jihad Al Baihaqi. Bikin API FastAPI, web Laravel, Flutter, dan tools AI dari Indramayu.',
       primaryCta: 'Lihat karya',
-      secondaryCta: 'Email saya',
+      secondaryCta: 'Hubungi Faiz',
       cardLeftTitle1: '47+ repo',
       cardLeftTitle2: 'di GitHub.',
       cardLeftDesc1: 'API, web app,',

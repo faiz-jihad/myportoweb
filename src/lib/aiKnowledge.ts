@@ -125,7 +125,7 @@ const SEED_LOCAL: KnowledgeItem[] = [
     title: 'Cara Order Jasa & Alur Kerja',
     category: 'FAQ',
     content:
-      '1) Buka menu "Buat Proyek" (#/prd) dan isi 5 langkah singkat (kontak, layanan, fitur, waktu, budget). 2) Kirim ringkasannya — otomatis masuk ke email faizalba74@gmail.com dan kamu dapat salinan file .md. 3) Faiz balas maksimal 1x24 jam untuk diskusi fitur & harga akhir. 4) Setelah sepakat, mulai pengerjaan dengan update progres rutin sampai serah terima kode.',
+      'Caranya gampang: klik tombol "Mulai Proyek", lalu isi 5 pertanyaan singkat (kontak, kebutuhan, fitur, target waktu, dan kisaran biaya). Setelah dikirim, Faiz balas maksimal 1x24 jam lewat email untuk diskusi santai sampai sepakat, lalu lanjut pengerjaan dan serah terima.',
     isActive: true,
     createdAt: '2026-12-01T00:00:00Z',
     updatedAt: '2026-12-01T00:00:00Z',
@@ -325,9 +325,43 @@ export async function deleteKnowledge(id: string): Promise<{ ok: boolean; error?
   return { ok: true };
 }
 
+const LOCAL_SYNONYMS: Record<string, string[]> = {
+  siapa: ['profil', 'faiz'],
+  who: ['profil', 'faiz'],
+  kamu: ['profil', 'faiz'],
+  projek: ['projects', 'proyek'],
+  project: ['projects', 'proyek'],
+  karya: ['projects', 'proyek'],
+  web: ['projects', 'proyek', 'react', 'laravel'],
+  website: ['projects', 'proyek'],
+  bikin: ['faq', 'order', 'projects'],
+  buat: ['faq', 'order', 'projects'],
+  order: ['faq', 'order', 'alur'],
+  pesan: ['faq', 'order'],
+  hire: ['faq', 'order', 'kontak'],
+  jasa: ['faq', 'order', 'budget'],
+  harga: ['faq', 'budget'],
+  biaya: ['faq', 'budget'],
+  berapa: ['faq', 'budget'],
+  skill: ['skills', 'stack'],
+  stack: ['skills', 'tech'],
+  bisa: ['skills', 'faq'],
+  magang: ['experience', 'magang'],
+  kerja: ['experience', 'magang'],
+  pengalaman: ['experience', 'magang'],
+  kuliah: ['pendidikan', 'polindra'],
+  kampus: ['pendidikan', 'polindra'],
+  juara: ['achievements', 'sertifikasi'],
+  prestasi: ['achievements', 'sertifikasi'],
+  serti: ['achievements', 'sertifikasi'],
+  sertifikat: ['achievements', 'sertifikasi'],
+  kontak: ['contact', 'email'],
+  hubungi: ['contact', 'email'],
+  email: ['contact', 'faizalba74'],
+};
+
 /**
- * Selective retrieval: scores active knowledge chunks against query tokens
- * and returns only the top N relevant entries.
+ * Selective retrieval with synonym expansion and core-overview fallback.
  */
 export function retrieveRelevantKnowledge(
   query: string,
@@ -337,13 +371,17 @@ export function retrieveRelevantKnowledge(
   const active = items.filter((i) => i.isActive);
   if (active.length === 0) return [];
 
-  const tokens = query
+  const base = query
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, ' ')
     .split(/\s+/)
     .filter((w) => w.length >= 2);
 
-  if (tokens.length === 0) return active.slice(0, maxItems);
+  const tokens = new Set<string>();
+  for (const w of base) {
+    tokens.add(w);
+    for (const s of LOCAL_SYNONYMS[w] || []) tokens.add(s);
+  }
 
   const scored = active.map((item) => {
     const hayTitle = item.title.toLowerCase();
@@ -361,6 +399,10 @@ export function retrieveRelevantKnowledge(
   });
 
   const hits = scored.filter((s) => s.score > 0).sort((a, b) => b.score - a.score);
-  return hits.slice(0, maxItems).map((s) => s.item);
+  if (hits.length > 0) return hits.slice(0, maxItems).map((s) => s.item);
+
+  return active
+    .filter((i) => ['Profil', 'Skills', 'FAQ', 'Contact'].includes(i.category))
+    .slice(0, maxItems);
 }
 

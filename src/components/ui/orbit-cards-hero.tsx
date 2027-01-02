@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, type CSSProperties } from 'react';
 import { ArrowRight, Mail } from 'lucide-react';
-import { OWNER } from '../../data/projects';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { TRANSLATIONS } from '../../data/translations';
 
@@ -228,7 +227,7 @@ export function OrbitHero({
   ringSeconds = 46,
   className,
 }: OrbitHeroProps) {
-  const { lang } = usePortfolio();
+  const { lang, navigate } = usePortfolio();
   const h = TRANSLATIONS[lang].hero;
   const titleLine1 = h.line1;
   const titleLine2 = h.line2;
@@ -362,10 +361,10 @@ export function OrbitHero({
             <span>{primaryCta}</span>
             <ArrowRight />
           </button>
-          <a href={`mailto:${OWNER.email}`} className="abs btn watch">
+          <button type="button" onClick={() => navigate('prd')} className="abs btn watch">
             <Mail />
             <span>{secondaryCta}</span>
-          </a>
+          </button>
 
           <svg className="abs lines" viewBox="0 0 1440 940" aria-hidden="true">
             <path className="base" style={{ '--len': '240' } as CSSProperties} d="M219 428C219 500 262 572 420 586" />
@@ -505,10 +504,14 @@ export function OrbitHero({
               <span>{primaryCta}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
-            <a href={`mailto:${OWNER.email}`} className="jr-btn-ghost !rounded-full !px-4">
+            <button
+              type="button"
+              onClick={() => navigate('prd')}
+              className="jr-btn-ghost !rounded-full !px-4"
+            >
               <Mail className="w-4 h-4" />
               <span>{secondaryCta}</span>
-            </a>
+            </button>
           </div>
         </div>
 

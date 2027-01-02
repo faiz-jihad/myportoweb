@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Code2, MessageSquare, Send, X } from 'lucide-react';
+import { ArrowRight, Code2, MessageSquare, Send, X } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { fetchKnowledge, retrieveRelevantKnowledge } from '../lib/aiKnowledge';
 
@@ -105,8 +105,15 @@ const SafeMarkdown: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
+const ACTION_TRIGGER_RE =
+  /\b(order|pesan|proyek|project|prd|mulai|start|jasa|hire|kerja sama|hubungi|contact|budget|harga|biaya)\b/i;
+
+function shouldShowProjectButton(text: string): boolean {
+  return ACTION_TRIGGER_RE.test(text);
+}
+
 export const FloatingAiChat: React.FC = () => {
-  const { lang, route, prefersReducedMotion } = usePortfolio();
+  const { lang, route, navigate, prefersReducedMotion } = usePortfolio();
   const copy = CHAT_COPY[lang];
 
   const [open, setOpen] = useState(false);
@@ -292,6 +299,19 @@ export const FloatingAiChat: React.FC = () => {
                       <SafeMarkdown text={m.text} />
                     )}
                   </div>
+                  {m.role === 'assistant' && m.id !== 'greet' && shouldShowProjectButton(m.text) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        navigate('prd');
+                      }}
+                      className="mt-2 inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border-0 bg-[var(--ink)] text-[var(--bg)] text-[11.5px] font-semibold cursor-pointer hover:opacity-85 transition-opacity"
+                    >
+                      <span>{lang === 'id' ? 'Mulai Proyek' : 'Start Project'}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                   {m.sources && m.sources.length > 0 && (
                     <div className="mt-1 flex flex-wrap gap-1 max-w-[88%]">
                       {m.sources.map((src) => (

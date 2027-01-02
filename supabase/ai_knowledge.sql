@@ -96,7 +96,7 @@ insert into public.ai_knowledge (title, category, content, is_active) values
 (
   'Cara Order Jasa & Alur Kerja',
   'FAQ',
-  '1) Buka menu "Buat Proyek" (#/prd) dan isi 5 langkah singkat (kontak, layanan, fitur, waktu, budget). 2) Kirim ringkasannya — otomatis masuk ke email faizalba74@gmail.com dan kamu dapat salinan file .md. 3) Faiz balas maksimal 1x24 jam untuk diskusi fitur & harga akhir. 4) Setelah sepakat, mulai pengerjaan dengan update progres rutin sampai serah terima kode.',
+  'Caranya gampang: klik tombol "Mulai Proyek", lalu isi 5 pertanyaan singkat (kontak, kebutuhan, fitur, target waktu, dan kisaran biaya). Setelah dikirim, Faiz balas maksimal 1x24 jam lewat email untuk diskusi santai sampai sepakat, lalu lanjut pengerjaan dan serah terima.',
   true
 ),
 (
