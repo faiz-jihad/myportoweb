@@ -48,7 +48,7 @@ interface KnowledgeRow {
   updated_at: string;
 }
 
-const LOCAL_KEY = 'fa-ai-knowledge-v1';
+const LOCAL_KEY = 'fa-ai-knowledge-v2';
 
 const SEED_LOCAL: KnowledgeItem[] = [
   {
@@ -126,6 +126,46 @@ const SEED_LOCAL: KnowledgeItem[] = [
     category: 'FAQ',
     content:
       '1) Buka menu "Buat Proyek" (#/prd) dan isi 5 langkah singkat (kontak, layanan, fitur, waktu, budget). 2) Kirim ringkasannya — otomatis masuk ke email faizalba74@gmail.com dan kamu dapat salinan file .md. 3) Faiz balas maksimal 1x24 jam untuk diskusi fitur & harga akhir. 4) Setelah sepakat, mulai pengerjaan dengan update progres rutin sampai serah terima kode.',
+    isActive: true,
+    createdAt: '2026-12-01T00:00:00Z',
+    updatedAt: '2026-12-01T00:00:00Z',
+  },
+  {
+    id: 'kb-9',
+    title: 'Proyek Web & Klien (GitHub)',
+    category: 'Projects',
+    content:
+      'Beberapa proyek web utama di GitHub (github.com/faiz-jihad): (1) Kost H Royani — website properti Indramayu pakai React 19, Vite, Tailwind v4, SEO/GEO/AEO (kost-hroyani.vercel.app). (2) BSQ ALL-FIVE — portal tim basket Cirebon dengan showcase 3D, jadwal, tiket, dan merch (web-basketball-team.vercel.app). (3) DVDs Zone UK — toko online untuk klien Inggris pakai Supabase & Stripe. (4) SIMPAD — sistem informasi manajemen sekolah pakai Laravel & Filament v3. (5) BUMDES & CPO Sport — marketplace dan sistem booking lapangan badminton. (6) Campus Expo 2026 (ILMA Al-Hikmah).',
+    isActive: true,
+    createdAt: '2026-12-01T00:00:00Z',
+    updatedAt: '2026-12-01T00:00:00Z',
+  },
+  {
+    id: 'kb-10',
+    title: 'Proyek AI & Hackathon (GitHub)',
+    category: 'Projects',
+    content:
+      'Proyek AI & hackathon Faiz: (1) AURA-JKN — sistem deteksi anomali/anti-fraud berbasis graph (Hetero R-GCN / GraphSAGE, XAI, LLM Audit Copilot). (2) MAGMA API Hack (Kementerian ESDM) — aplikasi IMAS pakai Nuxt & MAGMA Indonesia API untuk mitigasi vulkanik/geologi. (3) Seed AI (Hackathon ITB) — deteksi penyakit tanaman pintar. (4) P.A.D.I. (KMIPN VIII 2026) — solusi smart farming, meraih Juara 2 Poster Category. (5) Retiva (UGM JOINTS Hackathon) — peringkat 11 standings. (6) TEMAN DAFTAR (Sinarmas x Meta).',
+    isActive: true,
+    createdAt: '2026-12-01T00:00:00Z',
+    updatedAt: '2026-12-01T00:00:00Z',
+  },
+  {
+    id: 'kb-11',
+    title: 'Detail Sertifikasi LinkedIn (10 Verified)',
+    category: 'Achievements',
+    content:
+      'Daftar 10 sertifikat di LinkedIn Faiz (linkedin.com/in/faiz-jihad-al-baihaqi-08a947321): 1) MAGMA Indonesia API Hack 2026: Youth Innovator (ESDM RI, ID 10.Stf/GL.06/BGV/2026). 2) Industrial Internship Full-Stack Dev (IT Solution Yogyakarta). 3) 2nd Place | KMIPN VIII 2026 (PNUP). 4) Google Student Ambassador Programme (Google Indonesia). 5) AI Ethics (IBM, ID ALM-COURSE_4058927). 6) Introduction to Generative AI (IBM, ID ALM-COURSE_4058859). 7) Dasar-dasar dan Penggunaan Generatif AI (CODEPOLITAN, ID CPRAI-CR/2026/IV/2251). 8) Hackathon Participation 11th Standings (UGM). 9) Kolokium Kegiatan PSDMBP Tahun 2026 (Kementerian ESDM). 10) Hafiz Certificate 15 Juz (Al-Hikmah Cirebon).',
+    isActive: true,
+    createdAt: '2026-12-01T00:00:00Z',
+    updatedAt: '2026-12-01T00:00:00Z',
+  },
+  {
+    id: 'kb-12',
+    title: 'Layanan & Kisaran Budget',
+    category: 'FAQ',
+    content:
+      'Estimasi umum di halaman #/prd: Di bawah Rp5 jt (halaman simpel/perbaikan kecil), Rp5–15 jt (website dinamis/versi awal), Rp15–30 jt (web app usaha lengkap/AI), Di atas Rp30 jt (sistem besar/multi-platform), atau Ngobrol dulu sesuai ruang lingkup. Target waktu: Cepat (<1 bulan), Normal (1–3 bulan), Santai (>3 bulan).',
     isActive: true,
     createdAt: '2026-12-01T00:00:00Z',
     updatedAt: '2026-12-01T00:00:00Z',
