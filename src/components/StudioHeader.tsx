@@ -485,11 +485,11 @@ export const StudioHeader: React.FC = () => {
       {soundOn && (
         <aside
           aria-label="Now playing: Robbers by The 1975"
-          className="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 sm:w-[220px] max-w-[calc(100vw-88px)] z-[75] rounded-full bg-[#161616]/95 backdrop-blur-md border border-white/15 pl-3.5 pr-2 py-2 shadow-[0_14px_38px_rgba(0,0,0,0.55)] text-white"
+          className="fixed bottom-4 left-3 sm:left-4 max-w-[calc(100vw-92px)] sm:w-[228px] z-[75] rounded-full bg-[#161616]/95 backdrop-blur-md border border-white/15 pl-3 pr-1.5 py-1.5 shadow-[0_14px_38px_rgba(0,0,0,0.55)] text-white"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <div className="text-[12.5px] font-semibold truncate">
+              <div className="text-[11.5px] sm:text-[12.5px] font-semibold truncate">
                 {autoplayBlocked && !useFallbackYt
                   ? 'Tap to play · Robbers'
                   : 'Robbers — The 1975'}
@@ -502,7 +502,7 @@ export const StudioHeader: React.FC = () => {
                 rel="noopener noreferrer"
                 title="Open on YouTube"
                 aria-label="Open Robbers on YouTube"
-                className="w-7 h-7 rounded-full border border-white/15 text-white/80 hover:text-white grid place-items-center"
+                className="hidden sm:grid w-7 h-7 rounded-full border border-white/15 text-white/80 hover:text-white place-items-center"
               >
                 <ExternalLink className="w-3 h-3" />
               </a>
