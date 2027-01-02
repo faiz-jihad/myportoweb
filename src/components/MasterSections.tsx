@@ -39,6 +39,7 @@ const OFFICIAL_CLIENT_LOGOS: {
   { name: 'CPO Sport Cafe', logo: '/logos/cpo-sport-logo.png', scaleClass: 'h-8' },
   { name: 'Panti Al-Idris', logo: '/logos/panti-al-idris.jpg', isEmblem: true, scaleClass: 'h-11 rounded-lg' },
   { name: 'Rakit Campus', logo: '/logos/rakit-campus.png', scaleClass: 'h-9' },
+  { name: 'IT Solution Yogyakarta', logo: '/logos/it-solution.png', scaleClass: 'h-7' },
   { name: 'FastAPI', logo: '/logos/fastapi.svg', isWhiteSvg: true, scaleClass: 'h-8' },
   { name: 'Laravel', logo: '/logos/laravel.svg', isWhiteSvg: true, scaleClass: 'h-8' },
   { name: 'Flutter', logo: '/logos/flutter.svg', isWhiteSvg: true, scaleClass: 'h-8' },
